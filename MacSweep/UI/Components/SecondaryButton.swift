@@ -4,6 +4,7 @@ public struct SecondaryButton: View {
     public let title: String
     public let iconName: String?
     public let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
     public init(
         title: String,
@@ -28,8 +29,8 @@ public struct SecondaryButton: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 7)
             .frame(minHeight: 30)
-            .background(Color.primary.opacity(0.08))
-            .foregroundColor(.msLabel)
+            .background(Color.primary.opacity(isEnabled ? 0.08 : 0.04))
+            .foregroundColor(isEnabled ? .msLabel : .msSecondaryLabel)
             .cornerRadius(8)
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
@@ -37,6 +38,6 @@ public struct SecondaryButton: View {
             )
         }
         .buttonStyle(.plain)
-        .hoverEffect(scale: 1.02)
+        .hoverEffect(scale: isEnabled ? 1.02 : 1)
     }
 }
