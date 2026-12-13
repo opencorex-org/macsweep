@@ -70,7 +70,7 @@ public struct NotificationSettings: View {
 
             SettingsCard(
                 title: "Smart Scan Schedule",
-                subtitle: "Reminders only—files are never deleted automatically",
+                subtitle: "Reminders only: files are never deleted automatically",
                 icon: "calendar.badge.clock",
                 tint: .blue
             ) {

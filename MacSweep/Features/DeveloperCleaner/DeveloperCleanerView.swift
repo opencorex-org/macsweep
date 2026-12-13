@@ -5,7 +5,8 @@ public struct DeveloperCleanerView: View {
     @State private var showConfirmDialog = false
 
     private let categories: [CleanupCategory] = [
-        .developerXcode, .developerNode, .developerGradle, .developerHomebrew, .developerDocker
+        .developerXcode, .developerGradle, .developerAndroid, .developerNode,
+        .developerHomebrew, .developerDocker
     ]
 
     public init(environment: AppEnvironment) {
@@ -25,14 +26,14 @@ public struct DeveloperCleanerView: View {
                 CleaningProgressView(
                     progress: viewModel.cleanProgress,
                     title: "Cleaning Developer Artifacts",
-                    subtitle: "Reclaiming space from Xcode, build caches, and developer tools…"
+                    subtitle: "Reclaiming space from Xcode, Android, build caches, and developer tools…"
                 )
             } else if let result = viewModel.lastCleanResult {
                 cleanupSummary(result)
             } else if viewModel.scanResult == nil {
                 EmptyStateView(
                     title: "Developer Cleaner",
-                    subtitle: "Find rebuildable Xcode, Node.js, Gradle, and Homebrew files. You review every item before anything is permanently deleted.",
+                    subtitle: "Find rebuildable Xcode, Android Studio, SDK, Gradle, Node.js, and Homebrew files. Safe caches are preselected; SDK platforms, emulator images, and IDE settings stay optional.",
                     iconName: "hammer.fill",
                     buttonTitle: "Scan Developer Files",
                     buttonAction: startScan
@@ -40,7 +41,7 @@ public struct DeveloperCleanerView: View {
             } else if viewModel.items.isEmpty {
                 EmptyStateView(
                     title: "No Developer Clutter Found",
-                    subtitle: "The scan completed without finding any supported developer caches that are safe to present for cleanup.",
+                    subtitle: "The scan completed without finding supported developer caches or Android Studio support files.",
                     iconName: "checkmark.shield.fill",
                     buttonTitle: "Scan Again",
                     buttonAction: startScan
@@ -52,7 +53,7 @@ public struct DeveloperCleanerView: View {
         .sheet(isPresented: $showConfirmDialog) {
             ConfirmationDialog(
                 title: "Remove Selected Developer Files?",
-                message: "Permanently delete \(viewModel.selectedCount) selected items (\(ByteFormatter.format(viewModel.selectedBytes)))? This cannot be undone. Rebuildable caches may be downloaded or generated again when their tools next run.",
+                message: "Permanently delete \(viewModel.selectedCount) selected items (\(ByteFormatter.format(viewModel.selectedBytes)))? This cannot be undone. Rebuildable caches may be downloaded or generated again. Caution items such as Android SDKs, emulator images, Gradle support files, or IDE settings are removed only because you selected them.",
                 confirmTitle: "Permanently Delete \(ByteFormatter.format(viewModel.selectedBytes))",
                 isDestructive: true,
                 onConfirm: {
@@ -69,21 +70,31 @@ public struct DeveloperCleanerView: View {
             resultsHeader
             Divider()
 
-            List {
-                ForEach(categoriesWithItems, id: \.self) { category in
-                    let categoryItems = items(in: category)
-                    Section {
-                        ForEach(categoryItems) { item in
-                            DeveloperToolRow(item: item) {
-                                viewModel.toggleItemSelection(item)
+            if viewModel.filteredItems.isEmpty {
+                EmptyStateView(
+                    title: "No Matching Items",
+                    subtitle: "No results match “\(viewModel.filterText)”. Try a different name, path, or category.",
+                    iconName: "line.3.horizontal.decrease.circle",
+                    buttonTitle: "Clear Search",
+                    buttonAction: { viewModel.filterText = "" }
+                )
+            } else {
+                List {
+                    ForEach(categoriesWithItems, id: \.self) { category in
+                        let categoryItems = items(in: category)
+                        Section {
+                            ForEach(categoryItems) { item in
+                                DeveloperToolRow(item: item) {
+                                    viewModel.toggleItemSelection(item)
+                                }
                             }
+                        } header: {
+                            categoryHeader(category)
                         }
-                    } header: {
-                        categoryHeader(category, items: categoryItems)
                     }
                 }
+                .listStyle(.inset)
             }
-            .listStyle(.inset)
         }
     }
 
@@ -111,7 +122,7 @@ public struct DeveloperCleanerView: View {
                             .padding(.vertical, 3)
                             .background(Color.msSafe.opacity(0.12), in: Capsule())
                     }
-                    Text("Select only files you are comfortable regenerating. Approved items are permanently deleted.")
+                    Text("Select only files you are comfortable regenerating. Safe caches are preselected. Android SDKs, emulator images, and Studio settings require your explicit selection before deletion.")
                         .font(.system(size: 12))
                         .foregroundColor(.msSecondaryLabel)
                 }
@@ -137,14 +148,31 @@ public struct DeveloperCleanerView: View {
             HStack(spacing: 14) {
                 Button("Recommended Only") { viewModel.selectSafeOnly() }
                 Button("Select All") { viewModel.selectAll() }
+                    .disabled(viewModel.selectedCount == viewModel.items.count)
                 Button("Deselect All") { viewModel.deselectAll() }
+                    .disabled(viewModel.selectedCount == 0)
                 Spacer()
                 Text("\(viewModel.selectedCount) of \(viewModel.items.count) selected • \(ByteFormatter.format(viewModel.selectedBytes))")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(.msSecondaryLabel)
+                    .monospacedDigit()
             }
             .buttonStyle(.borderless)
             .font(.system(size: 11, weight: .medium))
+
+            HStack(spacing: 10) {
+                FilterField(text: $viewModel.filterText, placeholder: "Filter by name, path, or category")
+                    .frame(maxWidth: 320)
+
+                if !viewModel.filterText.isEmpty {
+                    Text("\(viewModel.filteredItems.count) of \(viewModel.items.count) shown")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundColor(.msSecondaryLabel)
+                        .monospacedDigit()
+                }
+
+                Spacer()
+            }
         }
         .padding(16)
         .background(Color.msSecondaryBackground)
@@ -155,18 +183,19 @@ public struct DeveloperCleanerView: View {
     }
 
     private func items(in category: CleanupCategory) -> [CleanupItem] {
-        viewModel.items.filter { $0.category == category }
+        viewModel.filteredItems.filter { $0.category == category }
     }
 
-    private func categoryHeader(_ category: CleanupCategory, items: [CleanupItem]) -> some View {
-        let allSelected = items.allSatisfy(\.isSelected)
+    private func categoryHeader(_ category: CleanupCategory) -> some View {
+        let items = viewModel.items.filter { $0.category == category }
+        let selectedCount = items.filter(\.isSelected).count
         return HStack(spacing: 8) {
-            Toggle("", isOn: Binding(
-                get: { allSelected },
-                set: { viewModel.setSelection(for: category, isSelected: $0) }
-            ))
-            .labelsHidden()
-            .toggleStyle(.checkbox)
+            SelectionCheckbox(
+                state: SelectionCheckbox.state(selected: selectedCount, total: items.count),
+                label: category.displayName
+            ) {
+                viewModel.setSelection(for: category, isSelected: selectedCount < items.count)
+            }
 
             Image(systemName: category.iconName)
                 .foregroundColor(category.tintColor)
@@ -181,6 +210,7 @@ public struct DeveloperCleanerView: View {
             Text("\(items.count) items • \(ByteFormatter.format(items.reduce(0) { $0 + $1.size }))")
                 .font(.system(size: 11, weight: .medium))
                 .foregroundColor(.msSecondaryLabel)
+                .monospacedDigit()
         }
     }
 

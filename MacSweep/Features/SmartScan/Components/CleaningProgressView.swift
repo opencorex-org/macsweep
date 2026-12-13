@@ -203,6 +203,7 @@ public struct CleaningProgressView: View {
         .padding(.horizontal, 40)
         .msCenteredScrollable()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .keepsDisplayAwake()
         .task {
             pulseGlow = true
             if !reduceMotion {

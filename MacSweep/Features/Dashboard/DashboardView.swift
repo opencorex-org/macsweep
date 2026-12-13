@@ -126,7 +126,7 @@ public struct DashboardView: View {
 
                         QuickActionCard(
                             title: "Developer Cleaner",
-                            subtitle: "Xcode, Node, Gradle & Docker caches",
+                            subtitle: "Xcode, Android, Gradle & Docker caches",
                             iconName: "hammer.fill",
                             iconColor: .indigo,
                             categoryTag: "Dev Tools",

@@ -29,7 +29,7 @@ public struct FullScanView: View {
             } else if viewModel.scanResult == nil {
                 EmptyStateView(
                     title: "Full Scan",
-                    subtitle: "Review system, developer, and custom-rule findings—including caution items—in one comprehensive scan.",
+                    subtitle: "Review system, developer, and custom-rule findings, including caution items, in one comprehensive scan.",
                     iconName: "magnifyingglass.circle.fill",
                     buttonTitle: "Start Full Scan",
                     buttonAction: startScan
@@ -120,61 +120,90 @@ public struct FullScanView: View {
                 HStack(spacing: 14) {
                     Button("Recommended Only") { viewModel.selectSafeOnly() }
                     Button("Select All") { viewModel.selectAll() }
+                        .disabled(viewModel.selectedCount == viewModel.items.count)
                     Button("Deselect All") { viewModel.deselectAll() }
+                        .disabled(viewModel.selectedCount == 0)
                     Spacer()
                     Text("\(viewModel.selectedCount) selected • \(ByteFormatter.format(viewModel.selectedBytes)) of \(ByteFormatter.format(viewModel.totalBytes))")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(.msSecondaryLabel)
+                        .monospacedDigit()
                 }
                 .buttonStyle(.borderless)
                 .font(.system(size: 11, weight: .medium))
+
+                HStack(spacing: 10) {
+                    FilterField(text: $viewModel.filterText, placeholder: "Filter by name, path, or category")
+                        .frame(maxWidth: 320)
+
+                    if !viewModel.filterText.isEmpty {
+                        Text("\(viewModel.filteredItems.count) of \(viewModel.items.count) shown")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(.msSecondaryLabel)
+                            .monospacedDigit()
+                    }
+
+                    Spacer()
+                }
             }
             .padding(16)
             .background(Color.msSecondaryBackground)
 
             Divider()
 
-            List {
-                ForEach(categories, id: \.self) { category in
-                    let categoryItems = items(in: category)
-                    Section {
-                        ForEach(categoryItems) { item in
-                            ScanResultRow(item: item) { viewModel.toggle(item) }
+            if viewModel.filteredItems.isEmpty {
+                EmptyStateView(
+                    title: "No Matching Items",
+                    subtitle: "No results match “\(viewModel.filterText)”. Try a different name, path, or category.",
+                    iconName: "line.3.horizontal.decrease.circle",
+                    buttonTitle: "Clear Search",
+                    buttonAction: { viewModel.filterText = "" }
+                )
+            } else {
+                List {
+                    ForEach(categories, id: \.self) { category in
+                        let categoryItems = items(in: category)
+                        Section {
+                            ForEach(categoryItems) { item in
+                                ScanResultRow(item: item) { viewModel.toggle(item) }
+                            }
+                        } header: {
+                            categoryHeader(category)
                         }
-                    } header: {
-                        categoryHeader(category, items: categoryItems)
                     }
                 }
+                .listStyle(.inset)
             }
-            .listStyle(.inset)
         }
     }
 
     private var categories: [CleanupCategory] {
         CleanupCategory.allCases.filter { category in
-            viewModel.items.contains { $0.category == category }
+            viewModel.filteredItems.contains { $0.category == category }
         }
     }
 
     private func items(in category: CleanupCategory) -> [CleanupItem] {
-        viewModel.items.filter { $0.category == category }
+        viewModel.filteredItems.filter { $0.category == category }
     }
 
-    private func categoryHeader(_ category: CleanupCategory, items: [CleanupItem]) -> some View {
-        let allSelected = items.allSatisfy(\.isSelected)
-        return HStack {
-            Toggle("", isOn: Binding(
-                get: { allSelected },
-                set: { viewModel.setSelection(for: category, isSelected: $0) }
-            ))
-            .labelsHidden()
-            .toggleStyle(.checkbox)
+    private func categoryHeader(_ category: CleanupCategory) -> some View {
+        let items = viewModel.items.filter { $0.category == category }
+        let selectedCount = items.filter(\.isSelected).count
+        return HStack(spacing: 8) {
+            SelectionCheckbox(
+                state: SelectionCheckbox.state(selected: selectedCount, total: items.count),
+                label: category.displayName
+            ) {
+                viewModel.setSelection(for: category, isSelected: selectedCount < items.count)
+            }
             Image(systemName: category.iconName).foregroundColor(category.tintColor)
             Text(LocalizedStringKey(category.displayName)).font(.system(size: 13, weight: .bold))
             Spacer()
             Text(ByteFormatter.format(items.reduce(0) { $0 + $1.size }))
                 .font(.system(size: 11))
                 .foregroundColor(.msSecondaryLabel)
+                .monospacedDigit()
         }
     }
 

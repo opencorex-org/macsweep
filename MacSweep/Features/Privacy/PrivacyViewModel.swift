@@ -18,6 +18,7 @@ public final class PrivacyViewModel: ObservableObject {
     @Published public private(set) var isScanning: Bool = false
     @Published public private(set) var isCleaning: Bool = false
     @Published public var items: [PrivacyItem] = []
+    @Published public private(set) var hasScanned: Bool = false
     @Published public private(set) var statusMessage: String?
 
     public var selectedBytes: Int64 {
@@ -38,6 +39,7 @@ public final class PrivacyViewModel: ObservableObject {
         if environment.ignoreListStore.categories.contains(.browserPrivacy) {
             items = []
             isScanning = false
+            hasScanned = true
             return
         }
 
@@ -71,6 +73,7 @@ public final class PrivacyViewModel: ObservableObject {
 
         self.items = discovered
         self.isScanning = false
+        self.hasScanned = true
     }
 
     public func toggleItemSelection(_ item: PrivacyItem) {

@@ -43,7 +43,7 @@ public struct AppMoverView: View {
     private var idleState: some View {
         EmptyStateView(
             title: "App Mover",
-            subtitle: "Move entire applications — including their .app bundles, Application Support, Containers, and Caches — or large developer tool folders to an external drive. A symbolic link is left behind so every app keeps working perfectly.",
+            subtitle: "Move entire applications, including their .app bundles, Application Support, Containers, and Caches, or large developer tool folders to an external drive. A symbolic link is left behind so every app keeps working perfectly.",
             iconName: "externaldrive.badge.plus",
             buttonTitle: "Scan Applications & Folders",
             buttonAction: { Task { await viewModel.scan() } }
@@ -815,12 +815,12 @@ public struct AppMoverView: View {
                             .foregroundColor(.msLabel)
                         if result.success {
                             if result.folder.isAppBundle {
-                                Text("Successfully moved \(result.folder.appName) and its data (\(ByteFormatter.format(result.bytesTransferred))) to external drive.\nSymbolic links were created — \(result.folder.appName) will work normally from the external drive.")
+                                Text("Successfully moved \(result.folder.appName) and its data (\(ByteFormatter.format(result.bytesTransferred))) to external drive.\nSymbolic links were created. \(result.folder.appName) will work normally from the external drive.")
                                     .font(.system(size: 13))
                                     .foregroundColor(.msSecondaryLabel)
                                     .multilineTextAlignment(.center)
                             } else {
-                                Text("Moved \(ByteFormatter.format(result.bytesTransferred)) to external drive.\nA symbolic link was created — \(result.folder.appName) will work normally.")
+                                Text("Moved \(ByteFormatter.format(result.bytesTransferred)) to external drive.\nA symbolic link was created. \(result.folder.appName) will work normally.")
                                     .font(.system(size: 13))
                                     .foregroundColor(.msSecondaryLabel)
                                     .multilineTextAlignment(.center)

@@ -121,7 +121,7 @@ public struct ScanSummaryView: View {
             HStack(alignment: .top, spacing: 8) {
                 Image(systemName: "info.circle.fill")
                     .foregroundColor(.msAccent)
-                Text("macOS may keep removed cache storage reserved while an app still has files open. Quit affected apps—or restart your Mac—then scan again to verify the released space.")
+                Text("macOS may keep removed cache storage reserved while an app still has files open. Quit affected apps, or restart your Mac, then scan again to verify the released space.")
                     .font(.system(size: 11))
                     .foregroundColor(.msSecondaryLabel)
                     .fixedSize(horizontal: false, vertical: true)

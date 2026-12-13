@@ -143,7 +143,7 @@ public struct ActivityLogView: View {
     }
 
     private var latestActivityText: String {
-        guard let date = store.entries.first?.date else { return "—" }
+        guard let date = store.entries.first?.date else { return "Never" }
         return date.formatted(.relative(presentation: .named))
     }
 

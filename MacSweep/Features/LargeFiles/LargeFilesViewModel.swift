@@ -9,6 +9,7 @@ public final class LargeFilesViewModel: ObservableObject {
     @Published public private(set) var progress: LargeFileScanProgress?
     @Published public private(set) var scanResult: LargeFileScanResult?
     @Published public var files: [LargeFile] = []
+    @Published public var filterText: String = ""
     @Published public var thresholdInMB: Int64 {
         didSet {
             UserDefaults.standard.set(Int(thresholdInMB), forKey: "largeFileThresholdMB")
@@ -18,6 +19,17 @@ public final class LargeFilesViewModel: ObservableObject {
     @Published public private(set) var managementFailures: [String] = []
 
     private let service: LargeFileService
+
+    /// Files matching the current search text, or every file when the search is empty.
+    public var filteredFiles: [LargeFile] {
+        let query = filterText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return files }
+        return files.filter {
+            $0.name.localizedCaseInsensitiveContains(query)
+                || $0.directoryPath.localizedCaseInsensitiveContains(query)
+                || $0.fileType.localizedCaseInsensitiveContains(query)
+        }
+    }
 
     public var selectedBytes: Int64 {
         files.filter(\.isSelected).reduce(0) { $0 + $1.size }
@@ -42,6 +54,7 @@ public final class LargeFilesViewModel: ObservableObject {
         isScanning = true
         files = []
         scanResult = nil
+        filterText = ""
         lastActionMessage = nil
         managementFailures = []
 
@@ -68,21 +81,28 @@ public final class LargeFilesViewModel: ObservableObject {
     }
 
     public func selectAll() {
-        for index in files.indices {
-            files[index].isSelected = true
+        guard selectedCount != files.count else { return }
+        var updated = files
+        for index in updated.indices {
+            updated[index].isSelected = true
         }
+        files = updated
     }
 
     public func deselectAll() {
-        for index in files.indices {
-            files[index].isSelected = false
+        guard selectedCount != 0 else { return }
+        var updated = files
+        for index in updated.indices {
+            updated[index].isSelected = false
         }
+        files = updated
     }
 
     public func toggleFileSelection(_ file: LargeFile) {
-        if let index = files.firstIndex(where: { $0.id == file.id }) {
-            files[index].isSelected.toggle()
-        }
+        guard let index = files.firstIndex(where: { $0.id == file.id }) else { return }
+        var updated = files
+        updated[index].isSelected.toggle()
+        files = updated
     }
 
     public func removeSelectedFiles(history: CleanupHistoryService? = nil, notifications: NotificationService? = nil) async {
