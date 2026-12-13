@@ -20,13 +20,13 @@ public enum MacSweepError: LocalizedError, Sendable {
         case .fileNotFound(let path):
             return "File or folder no longer exists at: \(path)"
         case .protectedPathViolation(let path):
-            return "Operation blocked — protected system location: \(path)"
+            return "Operation blocked. Protected system location: \(path)"
         case .operationCancelled:
             return "Operation was cancelled."
         case .trashFailed(let path, let reason):
-            return "Failed to move to Trash: \(path) — \(reason)"
+            return "Failed to move to Trash: \(path). \(reason)"
         case .deletionFailed(let path, let reason):
-            return "Failed to delete: \(path) — \(reason)"
+            return "Failed to delete: \(path). \(reason)"
         case .scanFailed(let category, let reason):
             return "Scan failed for \(category): \(reason)"
         case .diskSpaceUnavailable:

@@ -1,7 +1,7 @@
 import Foundation
 import OSLog
 
-/// Scans Gradle and Android build caches for reclaimable artifacts.
+/// Scans Gradle build caches for reclaimable artifacts.
 public nonisolated struct GradleScanner: Sendable {
     private var fileManager: FileManager { .default }
 
@@ -11,9 +11,7 @@ public nonisolated struct GradleScanner: Sendable {
             (home.appendingPathComponent(".gradle/caches"), "Gradle Caches"),
             (home.appendingPathComponent(".gradle/wrapper/dists"), "Gradle Wrapper Distributions"),
             (home.appendingPathComponent(".gradle/daemon"), "Gradle Daemon Logs"),
-            (home.appendingPathComponent(".gradle/native"), "Gradle Native Cache"),
-            (home.appendingPathComponent(".android/build-cache"), "Android Build Cache"),
-            (home.appendingPathComponent(".android/cache"), "Android SDK Cache")
+            (home.appendingPathComponent(".gradle/native"), "Gradle Native Cache")
         ]
     }
 
