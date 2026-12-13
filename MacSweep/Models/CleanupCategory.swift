@@ -84,7 +84,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
         case .trash: return .orange
         case .developerXcode: return .indigo
         case .developerGradle: return .green
-        case .developerAndroid: return Color(hex: "3DDC84")
+        case .developerAndroid: return Color("3DDC84")
         case .developerNode: return .mint
         case .developerHomebrew: return .brown
         case .developerDocker: return .cyan
