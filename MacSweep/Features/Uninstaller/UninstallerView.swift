@@ -25,7 +25,7 @@ public struct UninstallerView: View {
                     Text("App Uninstaller")
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.msLabel)
-                    Text("Find apps in standard, nested, Homebrew, external, and user locations—then remove verified support data")
+                    Text("Find apps in standard, nested, Homebrew, external, and user locations, then remove verified support data")
                         .font(.system(size: 12))
                         .foregroundColor(.msSecondaryLabel)
                 }
@@ -130,7 +130,7 @@ public struct UninstallerView: View {
             if let selectedApp = viewModel.selectedApp {
                 ConfirmationDialog(
                     title: "Approve Uninstalling \(selectedApp.name)?",
-                    message: "MacSweep will move the app and \(selectedApp.leftovers.count) verified item\(selectedApp.leftovers.count == 1 ? "" : "s")—including matching caches, containers, preferences, helpers, launch services, logs, and app-owned SDK/support data—to Trash (\(selectedApp.formattedTotalSize)). Shared package receipts and ambiguous shared SDKs remain protected.",
+                    message: "MacSweep will move the app and \(selectedApp.leftovers.count) verified item\(selectedApp.leftovers.count == 1 ? "" : "s"), including matching caches, containers, preferences, helpers, launch services, logs, and app-owned SDK/support data, to Trash (\(selectedApp.formattedTotalSize)). Shared package receipts and ambiguous shared SDKs remain protected.",
                     confirmTitle: "Approve & Move to Trash",
                     isDestructive: true,
                     onConfirm: {

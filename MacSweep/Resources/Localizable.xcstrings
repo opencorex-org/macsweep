@@ -399,202 +399,6 @@
         }
       }
     },
-    "%@ — %@" : {
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ — %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "ga" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ - %@"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ - %@"
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ – %@"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "mt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "si" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ - %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ - %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ — %@"
-          }
-        }
-      }
-    },
     "%@ · %@" : {
       "localizations" : {
         "bg" : {
@@ -787,6 +591,202 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "mt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
           }
         }
       }
@@ -6117,6 +6117,16 @@
         }
       }
     },
+    "%lld of %lld groups shown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld groups shown"
+          }
+        }
+      }
+    },
     "%lld of %lld items" : {
       "localizations" : {
         "bg" : {
@@ -6705,6 +6715,16 @@
         }
       }
     },
+    "%lld of %lld selected" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld selected"
+          }
+        }
+      }
+    },
     "%lld of %lld selected • %@" : {
       "localizations" : {
         "bg" : {
@@ -6897,6 +6917,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選擇 %lld 中的 %lld • %@"
+          }
+        }
+      }
+    },
+    "%lld of %lld shown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld shown"
           }
         }
       }
@@ -30413,6 +30443,9 @@
         }
       }
     },
+    "Clear search" : {
+
+    },
     "Clear web browser caches, cookies, and tracking artifacts" : {
       "localizations" : {
         "bg" : {
@@ -31791,6 +31824,9 @@
           }
         }
       }
+    },
+    "Copy Path" : {
+
     },
     "Could Not Move" : {
       "localizations" : {
@@ -40057,12 +40093,12 @@
         }
       }
     },
-    "Find apps in standard, nested, Homebrew, external, and user locations—then remove verified support data" : {
+    "Find apps in standard, nested, Homebrew, external, and user locations, then remove verified support data" : {
       "localizations" : {
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Намерете приложения в стандартни, вложени, Homebrew, външни и потребителски местоположения – след това премахнете проверените данни за поддръжка"
+            "value" : "Намерете приложения в стандартни, вложени, Homebrew, външни и потребителски местоположения, след това премахнете проверените данни за поддръжка"
           }
         },
         "cs" : {
@@ -40074,25 +40110,25 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find apps på standard, indlejret, Homebrew, ekstern og brugerplacering – fjern derefter bekræftede supportdata"
+            "value" : "Find apps på standard, indlejret, Homebrew, ekstern og brugerplacering, fjern derefter bekræftede supportdata"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suchen Sie nach Apps an Standard-, verschachtelten, Homebrew-, externen und Benutzerstandorten – und entfernen Sie dann verifizierte Supportdaten"
+            "value" : "Suchen Sie nach Apps an Standard-, verschachtelten, Homebrew-, externen und Benutzerstandorten, und entfernen Sie dann verifizierte Supportdaten"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Βρείτε εφαρμογές σε τυπικές, ένθετες, Homebrew, εξωτερικές τοποθεσίες και τοποθεσίες χρήστη—και, στη συνέχεια, αφαιρέστε τα επαληθευμένα δεδομένα υποστήριξης"
+            "value" : "Βρείτε εφαρμογές σε τυπικές, ένθετες, Homebrew, εξωτερικές τοποθεσίες και τοποθεσίες χρήστη, και, στη συνέχεια, αφαιρέστε τα επαληθευμένα δεδομένα υποστήριξης"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find apps in standard, nested, Homebrew, external, and user locations—then remove verified support data"
+            "value" : "Find apps in standard, nested, Homebrew, external, and user locations, then remove verified support data"
           }
         },
         "es" : {
@@ -40104,13 +40140,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otsige rakendusi standardsetes, pesastatud, Homebrew, välistes ja kasutajate asukohtades – seejärel eemaldage kinnitatud tugiandmed"
+            "value" : "Otsige rakendusi standardsetes, pesastatud, Homebrew, välistes ja kasutajate asukohtades, seejärel eemaldage kinnitatud tugiandmed"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etsi sovelluksia tavallisista, sisäkkäisistä, Homebrew-, ulkoisista ja käyttäjien sijainneista – poista sitten vahvistetut tukitiedot"
+            "value" : "Etsi sovelluksia tavallisista, sisäkkäisistä, Homebrew-, ulkoisista ja käyttäjien sijainneista, poista sitten vahvistetut tukitiedot"
           }
         },
         "fr" : {
@@ -40122,19 +40158,19 @@
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aimsigh aipeanna i suíomhanna caighdeánacha, neadaithe, Homebrew, seachtracha agus úsáideora - ansin bain sonraí tacaíochta fíoraithe"
+            "value" : "Aimsigh aipeanna i suíomhanna caighdeánacha, neadaithe, Homebrew, seachtracha agus úsáideora, ansin bain sonraí tacaíochta fíoraithe"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मानक, नेस्टेड, होमब्रू, बाहरी और उपयोगकर्ता स्थानों में ऐप्स ढूंढें—फिर सत्यापित समर्थन डेटा हटा दें"
+            "value" : "मानक, नेस्टेड, होमब्रू, बाहरी और उपयोगकर्ता स्थानों में ऐप्स ढूंढें, फिर सत्यापित समर्थन डेटा हटा दें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronađite aplikacije na standardnim, ugniježđenim, Homebrew, vanjskim i korisničkim lokacijama—a zatim uklonite provjerene podatke podrške"
+            "value" : "Pronađite aplikacije na standardnim, ugniježđenim, Homebrew, vanjskim i korisničkim lokacijama, a zatim uklonite provjerene podatke podrške"
           }
         },
         "hu" : {
@@ -40170,13 +40206,13 @@
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atrodiet lietotnes standarta, ligzdotās, Homebrew, ārējās un lietotāju vietās — pēc tam noņemiet verificētos atbalsta datus"
+            "value" : "Atrodiet lietotnes standarta, ligzdotās, Homebrew, ārējās un lietotāju vietās, pēc tam noņemiet verificētos atbalsta datus"
           }
         },
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sib apps f'lokazzjonijiet standard, nested, Homebrew, esterni u ta' l-utenti—imbagħad neħħi d-dejta ta' appoġġ verifikata"
+            "value" : "Sib apps f'lokazzjonijiet standard, nested, Homebrew, esterni u ta' l-utenti, imbagħad neħħi d-dejta ta' appoġġ verifikata"
           }
         },
         "nl" : {
@@ -40212,31 +40248,31 @@
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "සම්මත, කැදලි, Homebrew, බාහිර සහ පරිශීලක ස්ථානවල යෙදුම් සොයන්න—ඉන්පසු සත්‍යාපනය කළ සහාය දත්ත ඉවත් කරන්න"
+            "value" : "සම්මත, කැදලි, Homebrew, බාහිර සහ පරිශීලක ස්ථානවල යෙදුම් සොයන්න, ඉන්පසු සත්‍යාපනය කළ සහාය දත්ත ඉවත් කරන්න"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nájdite aplikácie v štandardných, vnorených, homebrew, externých a používateľských umiestneniach – potom odstráňte overené údaje podpory"
+            "value" : "Nájdite aplikácie v štandardných, vnorených, homebrew, externých a používateľských umiestneniach, potom odstráňte overené údaje podpory"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poiščite aplikacije na standardnih, ugnezdenih, domačih, zunanjih in uporabniških lokacijah – nato odstranite preverjene podatke o podpori"
+            "value" : "Poiščite aplikacije na standardnih, ugnezdenih, domačih, zunanjih in uporabniških lokacijah, nato odstranite preverjene podatke o podpori"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hitta appar på standard-, kapslade-, Homebrew-, extern- och användarplatser – ta sedan bort verifierad supportdata"
+            "value" : "Hitta appar på standard-, kapslade-, Homebrew-, extern- och användarplatser, ta sedan bort verifierad supportdata"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "நிலையான, உள்ளமை, ஹோம்ப்ரூ, வெளிப்புற மற்றும் பயனர் இருப்பிடங்களில் பயன்பாடுகளைக் கண்டறியவும்—பின் சரிபார்க்கப்பட்ட ஆதரவு தரவை அகற்றவும்"
+            "value" : "நிலையான, உள்ளமை, ஹோம்ப்ரூ, வெளிப்புற மற்றும் பயனர் இருப்பிடங்களில் பயன்பாடுகளைக் கண்டறியவும், பின் சரிபார்க்கப்பட்ட ஆதரவு தரவை அகற்றவும்"
           }
         },
         "zh-Hans" : {
@@ -53492,7 +53528,7 @@
         }
       }
     },
-    "macOS may keep removed cache storage reserved while an app still has files open. Quit affected apps—or restart your Mac—then scan again to verify the released space." : {
+    "macOS may keep removed cache storage reserved while an app still has files open. Quit affected apps, or restart your Mac, then scan again to verify the released space." : {
       "localizations" : {
         "bg" : {
           "stringUnit" : {
@@ -53503,31 +53539,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS si může ponechat rezervované úložiště mezipaměti, zatímco aplikace má stále otevřené soubory. Ukončete postižené aplikace – nebo restartujte Mac – a znovu prohledejte, abyste ověřili uvolněné místo."
+            "value" : "macOS si může ponechat rezervované úložiště mezipaměti, zatímco aplikace má stále otevřené soubory. Ukončete postižené aplikace, nebo restartujte Mac, a znovu prohledejte, abyste ověřili uvolněné místo."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS holder muligvis fjernet cachelager reserveret, mens en app stadig har filer åbne. Afslut berørte apps – eller genstart din Mac – og scan derefter igen for at bekræfte den frigivne plads."
+            "value" : "macOS holder muligvis fjernet cachelager reserveret, mens en app stadig har filer åbne. Afslut berørte apps, eller genstart din Mac, og scan derefter igen for at bekræfte den frigivne plads."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS behält möglicherweise entfernten Cache-Speicher reserviert, während in einer App noch Dateien geöffnet sind. Beenden Sie betroffene Apps – oder starten Sie Ihren Mac neu – und scannen Sie dann erneut, um den freigegebenen Speicherplatz zu überprüfen."
+            "value" : "macOS behält möglicherweise entfernten Cache-Speicher reserviert, während in einer App noch Dateien geöffnet sind. Beenden Sie betroffene Apps, oder starten Sie Ihren Mac neu, und scannen Sie dann erneut, um den freigegebenen Speicherplatz zu überprüfen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το macOS μπορεί να διατηρεί δεσμευμένο τον αποθηκευμένο χώρο αποθήκευσης της προσωρινής μνήμης που έχει αφαιρεθεί, ενώ μια εφαρμογή έχει ακόμα ανοιχτά αρχεία. Κλείστε τις επηρεαζόμενες εφαρμογές—ή επανεκκινήστε το Mac σας—και, στη συνέχεια, σαρώστε ξανά για να επαληθεύσετε τον ελεύθερο χώρο."
+            "value" : "Το macOS μπορεί να διατηρεί δεσμευμένο τον αποθηκευμένο χώρο αποθήκευσης της προσωρινής μνήμης που έχει αφαιρεθεί, ενώ μια εφαρμογή έχει ακόμα ανοιχτά αρχεία. Κλείστε τις επηρεαζόμενες εφαρμογές, ή επανεκκινήστε το Mac σας, και, στη συνέχεια, σαρώστε ξανά για να επαληθεύσετε τον ελεύθερο χώρο."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS may keep removed cache storage reserved while an app still has files open. Quit affected apps—or restart your Mac—then scan again to verify the released space."
+            "value" : "macOS may keep removed cache storage reserved while an app still has files open. Quit affected apps, or restart your Mac, then scan again to verify the released space."
           }
         },
         "es" : {
@@ -53545,7 +53581,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS voi pitää poistetun välimuistin varattuna, kun sovelluksessa on edelleen tiedostoja auki. Sulje ongelmalliset sovellukset – tai käynnistä Mac uudelleen – ja tarkista sitten vapautunut tila skannaamalla uudelleen."
+            "value" : "macOS voi pitää poistetun välimuistin varattuna, kun sovelluksessa on edelleen tiedostoja auki. Sulje ongelmalliset sovellukset, tai käynnistä Mac uudelleen, ja tarkista sitten vapautunut tila skannaamalla uudelleen."
           }
         },
         "fr" : {
@@ -53557,25 +53593,25 @@
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Is féidir le macOS an stór taisce bainte a choinneáil in áirithe fad is a bhíonn comhaid oscailte fós ag aip. Scoir na haipeanna a bhfuil tionchar orthu - nó atosaigh do Mac - ansin scanadh arís chun an spás scaoilte a fhíorú."
+            "value" : "Is féidir le macOS an stór taisce bainte a choinneáil in áirithe fad is a bhíonn comhaid oscailte fós ag aip. Scoir na haipeanna a bhfuil tionchar orthu, nó atosaigh do Mac, ansin scanadh arís chun an spás scaoilte a fhíorú."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जब किसी ऐप में अभी भी फ़ाइलें खुली हों तो macOS हटाए गए कैश स्टोरेज को आरक्षित रख सकता है। प्रभावित ऐप्स से बाहर निकलें—या अपने Mac को पुनरारंभ करें—फिर जारी किए गए स्थान को सत्यापित करने के लिए दोबारा स्कैन करें।"
+            "value" : "जब किसी ऐप में अभी भी फ़ाइलें खुली हों तो macOS हटाए गए कैश स्टोरेज को आरक्षित रख सकता है। प्रभावित ऐप्स से बाहर निकलें, या अपने Mac को पुनरारंभ करें, फिर जारी किए गए स्थान को सत्यापित करने के लिए दोबारा स्कैन करें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS može držati uklonjenu predmemoriju rezerviranu dok aplikacija još ima otvorene datoteke. Zatvorite zahvaćene aplikacije—ili ponovno pokrenite Mac—a zatim ponovno skenirajte kako biste provjerili oslobođeni prostor."
+            "value" : "macOS može držati uklonjenu predmemoriju rezerviranu dok aplikacija još ima otvorene datoteke. Zatvorite zahvaćene aplikacije, ili ponovno pokrenite Mac, a zatim ponovno skenirajte kako biste provjerili oslobođeni prostor."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A macOS fenntarthatja az eltávolított gyorsítótár tárhelyét, amíg az alkalmazásban még vannak megnyitva a fájlok. Lépjen ki az érintett alkalmazásokból – vagy indítsa újra a Mac-et –, majd ellenőrizze újra a felszabadult területet."
+            "value" : "A macOS fenntarthatja az eltávolított gyorsítótár tárhelyét, amíg az alkalmazásban még vannak megnyitva a fájlok. Lépjen ki az érintett alkalmazásokból, vagy indítsa újra a Mac-et, majd ellenőrizze újra a felszabadult területet."
           }
         },
         "it" : {
@@ -53611,7 +53647,7 @@
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS jista' jżomm riżervat il-ħażna tal-cache mneħħija waqt li app għad ikollu l-fajls miftuħa. Ħalli l-apps affettwati—jew ibda mill-ġdid il-Mac tiegħek—imbagħad skennja mill-ġdid biex tivverifika l-ispazju rilaxxat."
+            "value" : "macOS jista' jżomm riżervat il-ħażna tal-cache mneħħija waqt li app għad ikollu l-fajls miftuħa. Ħalli l-apps affettwati, jew ibda mill-ġdid il-Mac tiegħek, imbagħad skennja mill-ġdid biex tivverifika l-ispazju rilaxxat."
           }
         },
         "nl" : {
@@ -53623,7 +53659,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS może zachować zarezerwowaną usuniętą pamięć podręczną, gdy aplikacja nadal ma otwarte pliki. Zamknij aplikacje, których to dotyczy — lub uruchom ponownie komputer Mac — a następnie przeskanuj ponownie, aby sprawdzić zwolnione miejsce."
+            "value" : "macOS może zachować zarezerwowaną usuniętą pamięć podręczną, gdy aplikacja nadal ma otwarte pliki. Zamknij aplikacje, których to dotyczy, lub uruchom ponownie komputer Mac, a następnie przeskanuj ponownie, aby sprawdzić zwolnione miejsce."
           }
         },
         "pt" : {
@@ -53653,25 +53689,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS môže ponechať odstránené úložisko vyrovnávacej pamäte rezervované, kým má aplikácia stále otvorené súbory. Ukončite ovplyvnené aplikácie – alebo reštartujte Mac – a potom znova naskenujte, aby ste si overili uvoľnené miesto."
+            "value" : "macOS môže ponechať odstránené úložisko vyrovnávacej pamäte rezervované, kým má aplikácia stále otvorené súbory. Ukončite ovplyvnené aplikácie, alebo reštartujte Mac, a potom znova naskenujte, aby ste si overili uvoľnené miesto."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS lahko ohrani rezerviran odstranjeni predpomnilnik, medtem ko ima aplikacija še odprte datoteke. Zaprite prizadete aplikacije—ali znova zaženite Mac—nato ponovno skenirajte, da preverite sproščeni prostor."
+            "value" : "macOS lahko ohrani rezerviran odstranjeni predpomnilnik, medtem ko ima aplikacija še odprte datoteke. Zaprite prizadete aplikacije, ali znova zaženite Mac, nato ponovno skenirajte, da preverite sproščeni prostor."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS kan behålla borttaget cachelagring reserverat medan en app fortfarande har filer öppna. Avsluta berörda appar – eller starta om din Mac – skanna sedan igen för att verifiera det frigjorda utrymmet."
+            "value" : "macOS kan behålla borttaget cachelagring reserverat medan en app fortfarande har filer öppna. Avsluta berörda appar, eller starta om din Mac, skanna sedan igen för att verifiera det frigjorda utrymmet."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ஒரு பயன்பாட்டில் கோப்புகள் திறந்திருக்கும் போது, அகற்றப்பட்ட கேச் சேமிப்பகத்தை macOS சேமிக்கலாம். பாதிக்கப்பட்ட பயன்பாடுகளை விட்டு வெளியேறவும் அல்லது உங்கள் Mac ஐ மறுதொடக்கம் செய்யவும் - பின்னர் வெளியிடப்பட்ட இடத்தை சரிபார்க்க மீண்டும் ஸ்கேன் செய்யவும்."
+            "value" : "ஒரு பயன்பாட்டில் கோப்புகள் திறந்திருக்கும் போது, அகற்றப்பட்ட கேச் சேமிப்பகத்தை macOS சேமிக்கலாம். பாதிக்கப்பட்ட பயன்பாடுகளை விட்டு வெளியேறவும் அல்லது உங்கள் Mac ஐ மறுதொடக்கம் செய்யவும், பின்னர் வெளியிடப்பட்ட இடத்தை சரிபார்க்க மீண்டும் ஸ்கேன் செய்யவும்."
           }
         },
         "zh-Hans" : {
@@ -56696,43 +56732,43 @@
         }
       }
     },
-    "Move entire applications — including their .app bundles, Application Support, Containers, and Caches — or large developer tool folders to an external drive. A symbolic link is left behind so every app keeps working perfectly." : {
+    "Move entire applications, including their .app bundles, Application Support, Containers, and Caches, or large developer tool folders to an external drive. A symbolic link is left behind so every app keeps working perfectly." : {
       "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Преместете цели приложения — включително техните .app пакети, поддръжка на приложения, контейнери и кешове — или големи папки с инструменти за разработчици на външно устройство. Остава символична връзка, така че всяко приложение продължава да работи перфектно."
+            "value" : "Преместете цели приложения, включително техните .app пакети, поддръжка на приложения, контейнери и кешове, или големи папки с инструменти за разработчици на външно устройство. Остава символична връзка, така че всяко приложение продължава да работи перфектно."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přesuňte celé aplikace – včetně jejich balíčků .app, Application Support, Containers a Cache – nebo velké složky vývojářských nástrojů na externí disk. Symbolický odkaz je ponechán, takže každá aplikace funguje perfektně."
+            "value" : "Přesuňte celé aplikace, včetně jejich balíčků .app, Application Support, Containers a Cache, nebo velké složky vývojářských nástrojů na externí disk. Symbolický odkaz je ponechán, takže každá aplikace funguje perfektně."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move entire applications — including their .app bundles, Application Support, Containers, and Caches — or large developer tool folders to an external drive. Et symbolsk link efterlades, så hver app bliver ved med at fungere perfekt."
+            "value" : "Move entire applications, including their .app bundles, Application Support, Containers, and Caches, or large developer tool folders to an external drive. Et symbolsk link efterlades, så hver app bliver ved med at fungere perfekt."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verschieben Sie ganze Anwendungen – einschließlich ihrer .app-Bundles, Anwendungsunterstützung, Container und Caches – oder große Entwickler-Tool-Ordner auf ein externes Laufwerk. Damit jede App weiterhin einwandfrei funktioniert, wird ein symbolischer Link hinterlassen."
+            "value" : "Verschieben Sie ganze Anwendungen, einschließlich ihrer .app-Bundles, Anwendungsunterstützung, Container und Caches, oder große Entwickler-Tool-Ordner auf ein externes Laufwerk. Damit jede App weiterhin einwandfrei funktioniert, wird ein symbolischer Link hinterlassen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μετακινήστε ολόκληρες εφαρμογές — συμπεριλαμβανομένων των πακέτα .app, της Υποστήριξης εφαρμογών, των κοντέινερ και της κρυφής μνήμης — ή μεγάλων φακέλων εργαλείων προγραμματιστή σε μια εξωτερική μονάδα δίσκου. Ένας συμβολικός σύνδεσμος έχει μείνει πίσω, ώστε κάθε εφαρμογή να συνεχίζει να λειτουργεί τέλεια."
+            "value" : "Μετακινήστε ολόκληρες εφαρμογές, συμπεριλαμβανομένων των πακέτα .app, της Υποστήριξης εφαρμογών, των κοντέινερ και της κρυφής μνήμης, ή μεγάλων φακέλων εργαλείων προγραμματιστή σε μια εξωτερική μονάδα δίσκου. Ένας συμβολικός σύνδεσμος έχει μείνει πίσω, ώστε κάθε εφαρμογή να συνεχίζει να λειτουργεί τέλεια."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move entire applications — including their .app bundles, Application Support, Containers, and Caches — or large developer tool folders to an external drive. A symbolic link is left behind so every app keeps working perfectly."
+            "value" : "Move entire applications, including their .app bundles, Application Support, Containers, and Caches, or large developer tool folders to an external drive. A symbolic link is left behind so every app keeps working perfectly."
           }
         },
         "es" : {
@@ -56744,13 +56780,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teisaldage terved rakendused – sealhulgas nende .app paketid, rakendustugi, konteinerid ja vahemälud – või suured arendajatööriistade kaustad välisele draivile. Sümboolne link jäetakse maha, nii et iga rakendus töötab laitmatult."
+            "value" : "Teisaldage terved rakendused, sealhulgas nende .app paketid, rakendustugi, konteinerid ja vahemälud, või suured arendajatööriistade kaustad välisele draivile. Sümboolne link jäetakse maha, nii et iga rakendus töötab laitmatult."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siirrä kokonaisia sovelluksia – mukaan lukien niiden .app-paketit, sovellustuki, säilöt ja välimuistit – tai suuret kehittäjätyökalukansiot ulkoiselle asemalle. Jäljelle jää symbolinen linkki, joten jokainen sovellus toimii edelleen täydellisesti."
+            "value" : "Siirrä kokonaisia sovelluksia, mukaan lukien niiden .app-paketit, sovellustuki, säilöt ja välimuistit, tai suuret kehittäjätyökalukansiot ulkoiselle asemalle. Jäljelle jää symbolinen linkki, joten jokainen sovellus toimii edelleen täydellisesti."
           }
         },
         "fr" : {
@@ -56762,25 +56798,25 @@
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bog feidhmchláir iomlána - lena n-áirítear a mbearta .app, Tacaíocht Feidhmchláir, Gabhdáin, agus Taisce - nó fillteáin uirlisí forbróra móra chuig tiomántán seachtrach. Tá nasc siombalach fágtha taobh thiar ionas go leanann gach aip ag obair go foirfe."
+            "value" : "Bog feidhmchláir iomlána, lena n-áirítear a mbearta .app, Tacaíocht Feidhmchláir, Gabhdáin, agus Taisce, nó fillteáin uirlisí forbróra móra chuig tiomántán seachtrach. Tá nasc siombalach fágtha taobh thiar ionas go leanann gach aip ag obair go foirfe."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "संपूर्ण एप्लिकेशन - जिसमें उनके .app बंडल, एप्लिकेशन सपोर्ट, कंटेनर और कैश - या बड़े डेवलपर टूल फ़ोल्डर शामिल हैं, को किसी बाहरी ड्राइव पर ले जाएं। एक प्रतीकात्मक लिंक पीछे छोड़ दिया जाता है ताकि प्रत्येक ऐप पूरी तरह से काम करता रहे।"
+            "value" : "संपूर्ण एप्लिकेशन, जिसमें उनके .app बंडल, एप्लिकेशन सपोर्ट, कंटेनर और कैश, या बड़े डेवलपर टूल फ़ोल्डर शामिल हैं, को किसी बाहरी ड्राइव पर ले जाएं। एक प्रतीकात्मक लिंक पीछे छोड़ दिया जाता है ताकि प्रत्येक ऐप पूरी तरह से काम करता रहे।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premjestite cijele aplikacije — uključujući njihove pakete .app, podršku za aplikacije, spremnike i predmemorije — ili velike mape alata za razvojne programere na vanjski disk. Simbolična veza je ostavljena tako da svaka aplikacija savršeno radi."
+            "value" : "Premjestite cijele aplikacije, uključujući njihove pakete .app, podršku za aplikacije, spremnike i predmemorije, ili velike mape alata za razvojne programere na vanjski disk. Simbolična veza je ostavljena tako da svaka aplikacija savršeno radi."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Helyezze át a teljes alkalmazásokat – beleértve az .app csomagjaikat, az alkalmazástámogatást, a tárolókat és a gyorsítótárakat – vagy a nagy fejlesztői eszközmappákat egy külső meghajtóra. Egy szimbolikus hivatkozás maradt hátra, így minden alkalmazás tökéletesen működik."
+            "value" : "Helyezze át a teljes alkalmazásokat, beleértve az .app csomagjaikat, az alkalmazástámogatást, a tárolókat és a gyorsítótárakat, vagy a nagy fejlesztői eszközmappákat egy külső meghajtóra. Egy szimbolikus hivatkozás maradt hátra, így minden alkalmazás tökéletesen működik."
           }
         },
         "it" : {
@@ -56816,7 +56852,7 @@
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mexxi l-applikazzjonijiet sħaħ — inklużi l-qatet .app tagħhom, Appoġġ għall-Applikazzjoni, Kontenituri, u Caches — jew folders kbar tal-għodda tal-iżviluppatur għal drive estern. Rabta simbolika titħalla lura sabiex kull app tibqa' taħdem perfettament."
+            "value" : "Mexxi l-applikazzjonijiet sħaħ, inklużi l-qatet .app tagħhom, Appoġġ għall-Applikazzjoni, Kontenituri, u Caches, jew folders kbar tal-għodda tal-iżviluppatur għal drive estern. Rabta simbolika titħalla lura sabiex kull app tibqa' taħdem perfettament."
           }
         },
         "nl" : {
@@ -56828,7 +56864,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przenoś całe aplikacje — w tym ich pakiety .app, obsługę aplikacji, kontenery i pamięci podręczne — lub duże foldery narzędzi programistycznych na dysk zewnętrzny. Pozostawiane jest łącze symboliczne, dzięki czemu każda aplikacja działa idealnie."
+            "value" : "Przenoś całe aplikacje, w tym ich pakiety .app, obsługę aplikacji, kontenery i pamięci podręczne, lub duże foldery narzędzi programistycznych na dysk zewnętrzny. Pozostawiane jest łącze symboliczne, dzięki czemu każda aplikacja działa idealnie."
           }
         },
         "pt" : {
@@ -56846,37 +56882,37 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mutați aplicații întregi – inclusiv pachetele lor .app, asistență pentru aplicații, containere și cache – sau foldere mari de instrumente pentru dezvoltatori pe o unitate externă. O legătură simbolică este lăsată în urmă, astfel încât fiecare aplicație continuă să funcționeze perfect."
+            "value" : "Mutați aplicații întregi, inclusiv pachetele lor .app, asistență pentru aplicații, containere și cache, sau foldere mari de instrumente pentru dezvoltatori pe o unitate externă. O legătură simbolică este lăsată în urmă, astfel încât fiecare aplicație continuă să funcționeze perfect."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "සම්පූර්ණ යෙදුම් - ඒවායේ .යෙදුම් මිටි, යෙදුම් සහාය, බහාලුම්, සහ හැඹිලි - හෝ විශාල සංවර්ධක මෙවලම් ෆෝල්ඩර බාහිර ධාවකයකට ගෙන යන්න. සංකේතාත්මක සබැඳියක් ඉතිරිව ඇති නිසා සෑම යෙදුමක්ම හොඳින් ක්‍රියා කරයි."
+            "value" : "සම්පූර්ණ යෙදුම්, ඒවායේ .යෙදුම් මිටි, යෙදුම් සහාය, බහාලුම්, සහ හැඹිලි, හෝ විශාල සංවර්ධක මෙවලම් ෆෝල්ඩර බාහිර ධාවකයකට ගෙන යන්න. සංකේතාත්මක සබැඳියක් ඉතිරිව ඇති නිසා සෑම යෙදුමක්ම හොඳින් ක්‍රියා කරයි."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Presuňte celé aplikácie – vrátane ich balíkov .app, Application Support, Containers a Cache – alebo veľkých priečinkov vývojárskych nástrojov na externý disk. Zostal symbolický odkaz, takže každá aplikácia funguje perfektne."
+            "value" : "Presuňte celé aplikácie, vrátane ich balíkov .app, Application Support, Containers a Cache, alebo veľkých priečinkov vývojárskych nástrojov na externý disk. Zostal symbolický odkaz, takže každá aplikácia funguje perfektne."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Premaknite celotne aplikacije – vključno z njihovimi paketi .app, podporo za aplikacije, vsebniki in predpomnilniki – ali velike mape orodij za razvijalce na zunanji pogon. Simbolična povezava ostane zadaj, tako da vsaka aplikacija deluje brezhibno."
+            "value" : "Premaknite celotne aplikacije, vključno z njihovimi paketi .app, podporo za aplikacije, vsebniki in predpomnilniki, ali velike mape orodij za razvijalce na zunanji pogon. Simbolična povezava ostane zadaj, tako da vsaka aplikacija deluje brezhibno."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flytta hela applikationer – inklusive deras .app-paket, applikationssupport, behållare och cachar – eller stora mappar för utvecklarverktyg till en extern enhet. En symbolisk länk lämnas kvar så att varje app fortsätter att fungera perfekt."
+            "value" : "Flytta hela applikationer, inklusive deras .app-paket, applikationssupport, behållare och cachar, eller stora mappar för utvecklarverktyg till en extern enhet. En symbolisk länk lämnas kvar så att varje app fortsätter att fungera perfekt."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "முழு பயன்பாடுகளையும் - அவற்றின் .app தொகுப்புகள், பயன்பாட்டு ஆதரவு, கொள்கலன்கள் மற்றும் தற்காலிக சேமிப்புகள் - அல்லது பெரிய டெவலப்பர் கருவி கோப்புறைகளை வெளிப்புற இயக்ககத்திற்கு நகர்த்தவும். ஒரு குறியீட்டு இணைப்பு பின்தங்கியுள்ளது, எனவே ஒவ்வொரு பயன்பாடும் சரியாக வேலை செய்கிறது."
+            "value" : "முழு பயன்பாடுகளையும், அவற்றின் .app தொகுப்புகள், பயன்பாட்டு ஆதரவு, கொள்கலன்கள் மற்றும் தற்காலிக சேமிப்புகள், அல்லது பெரிய டெவலப்பர் கருவி கோப்புறைகளை வெளிப்புற இயக்ககத்திற்கு நகர்த்தவும். ஒரு குறியீட்டு இணைப்பு பின்தங்கியுள்ளது, எனவே ஒவ்வொரு பயன்பாடும் சரியாக வேலை செய்கிறது."
           }
         },
         "zh-Hans" : {
@@ -57089,42 +57125,42 @@
         }
       }
     },
-    "Moved %@ to external drive.\nA symbolic link was created — %@ will work normally." : {
+    "Moved %@ to external drive.\nA symbolic link was created. %@ will work normally." : {
       "localizations" : {
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ е преместен на външно устройство.\nСъздадена е символична връзка — %@ ще работи нормално."
+            "value" : "%@ е преместен на външно устройство.\nСъздадена е символична връзка. %@ ще работи нормално."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přesunuto %@ na externí disk.\nByl vytvořen symbolický odkaz — %@ bude fungovat normálně."
+            "value" : "Přesunuto %@ na externí disk.\nByl vytvořen symbolický odkaz. %@ bude fungovat normálně."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flyttet %@ til eksternt drev.\nEt symbolsk link blev oprettet — %@ vil fungere normalt."
+            "value" : "Flyttet %@ til eksternt drev.\nEt symbolsk link blev oprettet. %@ vil fungere normalt."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ auf externes Laufwerk verschoben.\nEs wurde ein symbolischer Link erstellt – %@ funktioniert normal."
+            "value" : "%@ auf externes Laufwerk verschoben.\nEs wurde ein symbolischer Link erstellt. %@ funktioniert normal."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το %@ μεταφέρθηκε σε εξωτερική μονάδα δίσκου.\nΔημιουργήθηκε ένας συμβολικός σύνδεσμος — Το %@ θα λειτουργεί κανονικά."
+            "value" : "Το %@ μεταφέρθηκε σε εξωτερική μονάδα δίσκου.\nΔημιουργήθηκε ένας συμβολικός σύνδεσμος. Το %@ θα λειτουργεί κανονικά."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Moved %1$@ to external drive.\nA symbolic link was created — %2$@ will work normally."
+            "value" : "Moved %1$@ to external drive.\nA symbolic link was created. %2$@ will work normally."
           }
         },
         "es" : {
@@ -57136,43 +57172,43 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ teisaldati välisele draivile.\nLoodi sümboolne link — %@ töötab normaalselt."
+            "value" : "%@ teisaldati välisele draivile.\nLoodi sümboolne link. %@ töötab normaalselt."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siirretty %@ ulkoiseen asemaan.\nSymbolinen linkki luotiin — %@ toimii normaalisti."
+            "value" : "Siirretty %@ ulkoiseen asemaan.\nSymbolinen linkki luotiin. %@ toimii normaalisti."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déplacement de %@ vers un lecteur externe.\nUn lien symbolique a été créé — %@ fonctionnera normalement."
+            "value" : "Déplacement de %@ vers un lecteur externe.\nUn lien symbolique a été créé. %@ fonctionnera normalement."
           }
         },
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bogtha %@ chuig tiomántán seachtrach.\nCruthaíodh nasc siombalach — oibreoidh %@ de ghnáth."
+            "value" : "Bogtha %@ chuig tiomántán seachtrach.\nCruthaíodh nasc siombalach. oibreoidh %@ de ghnáth."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ को बाहरी ड्राइव पर ले जाया गया।\nएक प्रतीकात्मक लिंक बनाया गया - %@ सामान्य रूप से काम करेगा।"
+            "value" : "%@ को बाहरी ड्राइव पर ले जाया गया।\nएक प्रतीकात्मक लिंक बनाया गया. %@ सामान्य रूप से काम करेगा।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ premješten na vanjski pogon.\nStvorena je simbolička veza — %@ će raditi normalno."
+            "value" : "%@ premješten na vanjski pogon.\nStvorena je simbolička veza. %@ će raditi normalno."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A %@ áthelyezése külső meghajtóra.\nEgy szimbolikus hivatkozás jött létre – a %@ normálisan fog működni."
+            "value" : "A %@ áthelyezése külső meghajtóra.\nEgy szimbolikus hivatkozás jött létre. a %@ normálisan fog működni."
           }
         },
         "it" : {
@@ -57196,19 +57232,19 @@
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ perkeltas į išorinį diską.\nSukurta simbolinė nuoroda – %@ veiks normaliai."
+            "value" : "%@ perkeltas į išorinį diską.\nSukurta simbolinė nuoroda. %@ veiks normaliai."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pārvietots %@ uz ārējo disku.\nTika izveidota simboliska saite — %@ darbosies normāli."
+            "value" : "Pārvietots %@ uz ārējo disku.\nTika izveidota simboliska saite. %@ darbosies normāli."
           }
         },
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tċaqlaq %@ għal drive estern.\nInħolqot rabta simbolika — %@ jaħdem b'mod normali."
+            "value" : "Tċaqlaq %@ għal drive estern.\nInħolqot rabta simbolika. %@ jaħdem b'mod normali."
           }
         },
         "nl" : {
@@ -57220,67 +57256,67 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przeniesiono %@ na dysk zewnętrzny.\nUtworzono dowiązanie symboliczne — %@ będzie działać normalnie."
+            "value" : "Przeniesiono %@ na dysk zewnętrzny.\nUtworzono dowiązanie symboliczne. %@ będzie działać normalnie."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ movido para unidade externa.\nUm link simbólico foi criado — %@ funcionará normalmente."
+            "value" : "%@ movido para unidade externa.\nUm link simbólico foi criado. %@ funcionará normalmente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ movido para unidade externa.\nUm link simbólico foi criado — %@ funcionará normalmente."
+            "value" : "%@ movido para unidade externa.\nUm link simbólico foi criado. %@ funcionará normalmente."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S-a mutat %@ pe unitatea externă.\nA fost creată o legătură simbolică — %@ va funcționa normal."
+            "value" : "S-a mutat %@ pe unitatea externă.\nA fost creată o legătură simbolică. %@ va funcționa normal."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ බාහිර ධාවකය වෙත ගෙන යන ලදී.\nසංකේතාත්මක සබැඳියක් සාදන ලදී - %@ සාමාන්යයෙන් වැඩ කරනු ඇත."
+            "value" : "%@ බාහිර ධාවකය වෙත ගෙන යන ලදී.\nසංකේතාත්මක සබැඳියක් සාදන ලදී. %@ සාමාන්යයෙන් වැඩ කරනු ඇත."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Presunuté %@ na externý disk.\nBol vytvorený symbolický odkaz — %@ bude fungovať normálne."
+            "value" : "Presunuté %@ na externý disk.\nBol vytvorený symbolický odkaz. %@ bude fungovať normálne."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ premaknjen na zunanji pogon.\nUstvarjena je bila simbolična povezava — %@ bo deloval normalno."
+            "value" : "%@ premaknjen na zunanji pogon.\nUstvarjena je bila simbolična povezava. %@ bo deloval normalno."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flyttade %@ till extern enhet.\nEn symbolisk länk skapades — %@ kommer att fungera normalt."
+            "value" : "Flyttade %@ till extern enhet.\nEn symbolisk länk skapades. %@ kommer att fungera normalt."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "வெளிப்புற இயக்ககத்திற்கு %@ நகர்த்தப்பட்டது.\nஒரு குறியீட்டு இணைப்பு உருவாக்கப்பட்டது - %@ சாதாரணமாக வேலை செய்யும்."
+            "value" : "வெளிப்புற இயக்ககத்திற்கு %@ நகர்த்தப்பட்டது.\nஒரு குறியீட்டு இணைப்பு உருவாக்கப்பட்டது. %@ சாதாரணமாக வேலை செய்யும்."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将 %@ 移至外部驱动器。\n符号链接已创建 - %@ 将正常工作。"
+            "value" : "将 %@ 移至外部驱动器。\n符号链接已创建。%@ 将正常工作。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將 %@ 移至外部磁碟機。\n符號連結已建立 - %@ 將正常運作。"
+            "value" : "將 %@ 移至外部磁碟機。\n符號連結已建立。%@ 將正常運作。"
           }
         }
       }
@@ -61026,6 +61062,9 @@
           }
         }
       }
+    },
+    "Not selected" : {
+
     },
     "Notifications" : {
       "extractionState" : "stale",
@@ -71849,43 +71888,43 @@
         }
       }
     },
-    "Reminders only—files are never deleted automatically" : {
+    "Reminders only: files are never deleted automatically" : {
       "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Само напомняния—файловете никога не се изтриват автоматично"
+            "value" : "Само напомняния: файловете никога не се изтриват автоматично"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pouze připomenutí – soubory se nikdy automaticky neodstraňují"
+            "value" : "Pouze připomenutí: soubory se nikdy automaticky neodstraňují"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kun påmindelser – filer slettes aldrig automatisk"
+            "value" : "Kun påmindelser: filer slettes aldrig automatisk"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nur Erinnerungen – Dateien werden nie automatisch gelöscht"
+            "value" : "Nur Erinnerungen: Dateien werden nie automatisch gelöscht"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μόνο υπενθυμίσεις—τα αρχεία δεν διαγράφονται ποτέ αυτόματα"
+            "value" : "Μόνο υπενθυμίσεις: τα αρχεία δεν διαγράφονται ποτέ αυτόματα"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders only—files are never deleted automatically"
+            "value" : "Reminders only: files are never deleted automatically"
           }
         },
         "es" : {
@@ -71897,13 +71936,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainult meeldetuletused – faile ei kustutata kunagi automaatselt"
+            "value" : "Ainult meeldetuletused: faile ei kustutata kunagi automaatselt"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vain muistutukset – tiedostoja ei koskaan poisteta automaattisesti"
+            "value" : "Vain muistutukset: tiedostoja ei koskaan poisteta automaattisesti"
           }
         },
         "fr" : {
@@ -71915,25 +71954,25 @@
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meabhrúcháin amháin - ní scriostar comhaid go huathoibríoch"
+            "value" : "Meabhrúcháin amháin: ní scriostar comhaid go huathoibríoch"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "केवल अनुस्मारक—फ़ाइलें कभी भी स्वचालित रूप से हटाई नहीं जातीं"
+            "value" : "केवल अनुस्मारक: फ़ाइलें कभी भी स्वचालित रूप से हटाई नहीं जातीं"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samo podsjetnici—datoteke se nikada ne brišu automatski"
+            "value" : "Samo podsjetnici: datoteke se nikada ne brišu automatski"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Csak emlékeztetők – a fájlok soha nem törlődnek automatikusan"
+            "value" : "Csak emlékeztetők: a fájlok soha nem törlődnek automatikusan"
           }
         },
         "it" : {
@@ -71945,31 +71984,31 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リマインダーのみ - ファイルが自動的に削除されることはありません"
+            "value" : "リマインダーのみ：ファイルが自動的に削除されることはありません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "미리 알림만 제공 - 파일은 자동으로 삭제되지 않습니다."
+            "value" : "미리 알림만 제공：파일은 자동으로 삭제되지 않습니다."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tik priminimai – failai niekada neištrinami automatiškai"
+            "value" : "Tik priminimai: failai niekada neištrinami automatiškai"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tikai atgādinājumi — faili nekad netiek automātiski izdzēsti"
+            "value" : "Tikai atgādinājumi: faili nekad netiek automātiski izdzēsti"
           }
         },
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tfakkiriet biss—fajls qatt ma jitħassru awtomatikament"
+            "value" : "Tfakkiriet biss: fajls qatt ma jitħassru awtomatikament"
           }
         },
         "nl" : {
@@ -71981,67 +72020,67 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tylko przypomnienia — pliki nigdy nie są usuwane automatycznie"
+            "value" : "Tylko przypomnienia: pliki nigdy nie są usuwane automatycznie"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apenas lembretes – os arquivos nunca são excluídos automaticamente"
+            "value" : "Apenas lembretes: os arquivos nunca são excluídos automaticamente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apenas lembretes – os arquivos nunca são excluídos automaticamente"
+            "value" : "Apenas lembretes: os arquivos nunca são excluídos automaticamente"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doar mementouri — fișierele nu sunt niciodată șterse automat"
+            "value" : "Doar mementouri: fișierele nu sunt niciodată șterse automat"
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "මතක් කිරීම් පමණි - ගොනු කිසි විටෙකත් ස්වයංක්‍රීයව මැකෙන්නේ නැත"
+            "value" : "මතක් කිරීම් පමණි: ගොනු කිසි විටෙකත් ස්වයංක්‍රීයව මැකෙන්නේ නැත"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iba pripomenutia – súbory sa nikdy nevymažú automaticky"
+            "value" : "Iba pripomenutia: súbory sa nikdy nevymažú automaticky"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samo opomniki – datoteke se nikoli ne izbrišejo samodejno"
+            "value" : "Samo opomniki: datoteke se nikoli ne izbrišejo samodejno"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Endast påminnelser – filer raderas aldrig automatiskt"
+            "value" : "Endast påminnelser: filer raderas aldrig automatiskt"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "நினைவூட்டல்கள் மட்டுமே - கோப்புகள் தானாக நீக்கப்படாது"
+            "value" : "நினைவூட்டல்கள் மட்டுமே: கோப்புகள் தானாக நீக்கப்படாது"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仅提醒 - 文件永远不会自动删除"
+            "value" : "仅提醒：文件永远不会自动删除"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅提醒 - 檔案永遠不會自動刪除"
+            "value" : "僅提醒：檔案永遠不會自動刪除"
           }
         }
       }
@@ -78053,43 +78092,43 @@
         }
       }
     },
-    "Scan Complete — Your Mac Is Clean" : {
+    "Scan Complete: Your Mac Is Clean" : {
       "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканирането е завършено — вашият Mac е чист"
+            "value" : "Сканирането е завършено: вашият Mac е чист"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skenování dokončeno – váš Mac je čistý"
+            "value" : "Skenování dokončeno: váš Mac je čistý"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanning fuldført - din Mac er ren"
+            "value" : "Scanning fuldført: din Mac er ren"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan abgeschlossen – Ihr Mac ist sauber"
+            "value" : "Scan abgeschlossen: Ihr Mac ist sauber"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ολοκληρώθηκε η σάρωση — Το Mac σας είναι καθαρό"
+            "value" : "Ολοκληρώθηκε η σάρωση: Το Mac σας είναι καθαρό"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan Complete — Your Mac Is Clean"
+            "value" : "Scan Complete: Your Mac Is Clean"
           }
         },
         "es" : {
@@ -78101,13 +78140,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skannimine on lõpetatud – teie Mac on puhas"
+            "value" : "Skannimine on lõpetatud: teie Mac on puhas"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skannaus valmis – Macisi on puhdas"
+            "value" : "Skannaus valmis: Macisi on puhdas"
           }
         },
         "fr" : {
@@ -78119,25 +78158,25 @@
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan Críochnaithe - Tá do Mac Glan"
+            "value" : "Scan Críochnaithe: Tá do Mac Glan"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्कैन पूर्ण - आपका मैक साफ़ है"
+            "value" : "स्कैन पूर्ण: आपका मैक साफ़ है"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skeniranje dovršeno — vaš Mac je čist"
+            "value" : "Skeniranje dovršeno: vaš Mac je čist"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A beolvasás kész – a Mac tiszta"
+            "value" : "A beolvasás kész: a Mac tiszta"
           }
         },
         "it" : {
@@ -78149,31 +78188,31 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スキャンが完了しました - お使いの Mac はクリーンです"
+            "value" : "スキャンが完了しました：お使いの Mac はクリーンです"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "스캔 완료 — Mac이 깨끗합니다"
+            "value" : "스캔 완료：Mac이 깨끗합니다"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuskaitymas baigtas – jūsų „Mac“ yra švarus"
+            "value" : "Nuskaitymas baigtas: jūsų „Mac“ yra švarus"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skenēšana pabeigta — jūsu Mac ir tīrs"
+            "value" : "Skenēšana pabeigta: jūsu Mac ir tīrs"
           }
         },
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skennja Tlesti — Il-Mac Tiegħek Huwa Nadif"
+            "value" : "Skennja Tlesti: Il-Mac Tiegħek Huwa Nadif"
           }
         },
         "nl" : {
@@ -78185,67 +78224,67 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skanowanie zakończone — Twój Mac jest czysty"
+            "value" : "Skanowanie zakończone: Twój Mac jest czysty"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificação concluída – seu Mac está limpo"
+            "value" : "Verificação concluída: seu Mac está limpo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificação concluída – seu Mac está limpo"
+            "value" : "Verificação concluída: seu Mac está limpo"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanare finalizată — Mac-ul dvs. este curat"
+            "value" : "Scanare finalizată: Mac-ul dvs. este curat"
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "පරිලෝකනය සම්පූර්ණයි - ඔබේ මැක් පිරිසිදුයි"
+            "value" : "පරිලෝකනය සම්පූර්ණයි: ඔබේ මැක් පිරිසිදුයි"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skenovanie dokončené – váš Mac je čistý"
+            "value" : "Skenovanie dokončené: váš Mac je čistý"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skeniranje je končano — vaš Mac je čist"
+            "value" : "Skeniranje je končano: vaš Mac je čist"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Genomsökningen är klar — din Mac är ren"
+            "value" : "Genomsökningen är klar: din Mac är ren"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ஸ்கேன் முடிந்தது - உங்கள் மேக் சுத்தமாக உள்ளது"
+            "value" : "ஸ்கேன் முடிந்தது: உங்கள் மேக் சுத்தமாக உள்ளது"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "扫描完成 — 您的 Mac 是干净的"
+            "value" : "扫描完成：您的 Mac 是干净的"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "掃描完成 — 您的 Mac 是乾淨的"
+            "value" : "掃描完成：您的 Mac 是乾淨的"
           }
         }
       }
@@ -84547,6 +84586,7 @@
       }
     },
     "Select only files you are comfortable regenerating. Approved items are permanently deleted." : {
+      "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
@@ -84742,8 +84782,10 @@
         }
       }
     },
+    "Select only files you are comfortable regenerating. Safe caches are preselected. Android SDKs, emulator images, and Studio settings require your explicit selection before deletion." : {
+
+    },
     "Selected" : {
-      "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
@@ -91830,42 +91872,42 @@
         }
       }
     },
-    "Successfully moved %@ and its data (%@) to external drive.\nSymbolic links were created — %@ will work normally from the external drive." : {
+    "Successfully moved %@ and its data (%@) to external drive.\nSymbolic links were created. %@ will work normally from the external drive." : {
       "localizations" : {
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ и неговите данни (%@) бяха успешно преместени на външно устройство.\nБяха създадени символни връзки — %@ ще работи нормално от външното устройство."
+            "value" : "%@ и неговите данни (%@) бяха успешно преместени на външно устройство.\nБяха създадени символни връзки. %@ ще работи нормално от външното устройство."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ a jeho data (%@) byly úspěšně přesunuty na externí disk.\nByly vytvořeny symbolické odkazy — %@ bude fungovat normálně z externího disku."
+            "value" : "%@ a jeho data (%@) byly úspěšně přesunuty na externí disk.\nByly vytvořeny symbolické odkazy. %@ bude fungovat normálně z externího disku."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flyttet %@ og dets data (%@) til eksternt drev.\nSymbolske links blev oprettet — %@ fungerer normalt fra det eksterne drev."
+            "value" : "Flyttet %@ og dets data (%@) til eksternt drev.\nSymbolske links blev oprettet. %@ fungerer normalt fra det eksterne drev."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ und seine Daten (%@) erfolgreich auf ein externes Laufwerk verschoben.\nEs wurden symbolische Links erstellt – %@ funktioniert normal vom externen Laufwerk aus."
+            "value" : "%@ und seine Daten (%@) erfolgreich auf ein externes Laufwerk verschoben.\nEs wurden symbolische Links erstellt. %@ funktioniert normal vom externen Laufwerk aus."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το %@ και τα δεδομένα του (%@) μετακινήθηκαν με επιτυχία σε εξωτερική μονάδα δίσκου.\nΔημιουργήθηκαν συμβολικοί σύνδεσμοι — Το %@ θα λειτουργεί κανονικά από την εξωτερική μονάδα δίσκου."
+            "value" : "Το %@ και τα δεδομένα του (%@) μετακινήθηκαν με επιτυχία σε εξωτερική μονάδα δίσκου.\nΔημιουργήθηκαν συμβολικοί σύνδεσμοι. Το %@ θα λειτουργεί κανονικά από την εξωτερική μονάδα δίσκου."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Successfully moved %1$@ and its data (%2$@) to external drive.\nSymbolic links were created — %3$@ will work normally from the external drive."
+            "value" : "Successfully moved %1$@ and its data (%2$@) to external drive.\nSymbolic links were created. %3$@ will work normally from the external drive."
           }
         },
         "es" : {
@@ -91877,43 +91919,43 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ja selle andmed (%@) teisaldati edukalt välisele draivile.\nLoodi sümboolsed lingid — %@ töötab välisest draivist normaalselt."
+            "value" : "%@ ja selle andmed (%@) teisaldati edukalt välisele draivile.\nLoodi sümboolsed lingid. %@ töötab välisest draivist normaalselt."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ja sen tiedot (%@) siirrettiin onnistuneesti ulkoiseen asemaan.\nSymboliset linkit luotiin — %@ toimii normaalisti ulkoisesta asemasta."
+            "value" : "%@ ja sen tiedot (%@) siirrettiin onnistuneesti ulkoiseen asemaan.\nSymboliset linkit luotiin. %@ toimii normaalisti ulkoisesta asemasta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déplacement réussi de %@ et de ses données (%@) vers un disque externe.\nDes liens symboliques ont été créés — %@ fonctionnera normalement à partir du disque externe."
+            "value" : "Déplacement réussi de %@ et de ses données (%@) vers un disque externe.\nDes liens symboliques ont été créés. %@ fonctionnera normalement à partir du disque externe."
           }
         },
         "ga" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D'éirigh le bogadh %@ agus a chuid sonraí (%@) chuig tiomáint seachtrach.\nCruthaíodh naisc siombalacha — oibreoidh %@ de ghnáth ón tiomántán seachtrach."
+            "value" : "D'éirigh le bogadh %@ agus a chuid sonraí (%@) chuig tiomáint seachtrach.\nCruthaíodh naisc siombalacha. oibreoidh %@ de ghnáth ón tiomántán seachtrach."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ और उसके डेटा (%@) को बाहरी ड्राइव पर सफलतापूर्वक ले जाया गया।\nप्रतीकात्मक लिंक बनाए गए - %@ बाहरी ड्राइव से सामान्य रूप से काम करेगा।"
+            "value" : "%@ और उसके डेटा (%@) को बाहरी ड्राइव पर सफलतापूर्वक ले जाया गया।\nप्रतीकात्मक लिंक बनाए गए. %@ बाहरी ड्राइव से सामान्य रूप से काम करेगा।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ i njegovi podaci (%@) uspješno su premješteni na vanjski pogon.\nStvorene su simboličke veze — %@ će normalno raditi s vanjskog pogona."
+            "value" : "%@ i njegovi podaci (%@) uspješno su premješteni na vanjski pogon.\nStvorene su simboličke veze. %@ će normalno raditi s vanjskog pogona."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A %@ és adatai (%@) sikeresen áthelyezve a külső meghajtóra.\nSzimbolikus hivatkozások jöttek létre — a %@ normálisan fog működni a külső meghajtóról."
+            "value" : "A %@ és adatai (%@) sikeresen áthelyezve a külső meghajtóra.\nSzimbolikus hivatkozások jöttek létre. a %@ normálisan fog működni a külső meghajtóról."
           }
         },
         "it" : {
@@ -91925,7 +91967,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ とそのデータ (%@) を外部ドライブに正常に移動しました。\nシンボリック リンクが作成されました — %@ は外部ドライブから正常に動作します。"
+            "value" : "%@ とそのデータ (%@) を外部ドライブに正常に移動しました。\nシンボリック リンクが作成されました。%@ は外部ドライブから正常に動作します。"
           }
         },
         "ko" : {
@@ -91937,19 +91979,19 @@
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ir jo duomenys (%@) sėkmingai perkelti į išorinį diską.\nSukurtos simbolinės nuorodos – %@ iš išorinio disko veiks normaliai."
+            "value" : "%@ ir jo duomenys (%@) sėkmingai perkelti į išorinį diską.\nSukurtos simbolinės nuorodos. %@ iš išorinio disko veiks normaliai."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ un tā dati (%@) veiksmīgi pārvietoti uz ārējo disku.\nTika izveidotas simboliskas saites — %@ darbosies normāli no ārējā diska."
+            "value" : "%@ un tā dati (%@) veiksmīgi pārvietoti uz ārējo disku.\nTika izveidotas simboliskas saites. %@ darbosies normāli no ārējā diska."
           }
         },
         "mt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imċaqlaq b'suċċess %@ u d-dejta tiegħu (%@) għal drive estern.\nInħolqu links simboliċi — %@ jaħdem b'mod normali mid-drajv estern."
+            "value" : "Imċaqlaq b'suċċess %@ u d-dejta tiegħu (%@) għal drive estern.\nInħolqu links simboliċi. %@ jaħdem b'mod normali mid-drajv estern."
           }
         },
         "nl" : {
@@ -91961,67 +92003,67 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pomyślnie przeniesiono %@ i jego dane (%@) na dysk zewnętrzny.\nUtworzono dowiązania symboliczne — %@ będzie działać normalnie z dysku zewnętrznego."
+            "value" : "Pomyślnie przeniesiono %@ i jego dane (%@) na dysk zewnętrzny.\nUtworzono dowiązania symboliczne. %@ będzie działać normalnie z dysku zewnętrznego."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ e seus dados (%@) movidos com sucesso para uma unidade externa.\nLinks simbólicos foram criados — %@ funcionará normalmente no drive externo."
+            "value" : "%@ e seus dados (%@) movidos com sucesso para uma unidade externa.\nLinks simbólicos foram criados. %@ funcionará normalmente no drive externo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ e seus dados (%@) movidos com sucesso para uma unidade externa.\nLinks simbólicos foram criados — %@ funcionará normalmente no drive externo."
+            "value" : "%@ e seus dados (%@) movidos com sucesso para uma unidade externa.\nLinks simbólicos foram criados. %@ funcionará normalmente no drive externo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S-au mutat cu succes %@ și datele sale (%@) pe unitatea externă.\nAu fost create legături simbolice — %@ va funcționa normal de pe unitatea externă."
+            "value" : "S-au mutat cu succes %@ și datele sale (%@) pe unitatea externă.\nAu fost create legături simbolice. %@ va funcționa normal de pe unitatea externă."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ සහ එහි දත්ත (%@) බාහිර ධාවකය වෙත සාර්ථකව ගෙන යන ලදී.\nසංකේතාත්මක සබැඳි සාදන ලදී - %@ බාහිර ධාවකයෙන් සාමාන්‍යයෙන් ක්‍රියා කරයි."
+            "value" : "%@ සහ එහි දත්ත (%@) බාහිර ධාවකය වෙත සාර්ථකව ගෙන යන ලදී.\nසංකේතාත්මක සබැඳි සාදන ලදී. %@ බාහිර ධාවකයෙන් සාමාන්‍යයෙන් ක්‍රියා කරයි."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ a jeho údaje (%@) boli úspešne presunuté na externý disk.\nBoli vytvorené symbolické prepojenia — %@ bude fungovať normálne z externého disku."
+            "value" : "%@ a jeho údaje (%@) boli úspešne presunuté na externý disk.\nBoli vytvorené symbolické prepojenia. %@ bude fungovať normálne z externého disku."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ in njegovi podatki (%@) uspešno premaknjeni na zunanji pogon.\nUstvarile so se simbolne povezave — %@ bo normalno deloval z zunanjega diska."
+            "value" : "%@ in njegovi podatki (%@) uspešno premaknjeni na zunanji pogon.\nUstvarile so se simbolne povezave. %@ bo normalno deloval z zunanjega diska."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flyttade %@ och dess data (%@) till extern enhet.\nSymboliska länkar skapades — %@ fungerar normalt från den externa enheten."
+            "value" : "Flyttade %@ och dess data (%@) till extern enhet.\nSymboliska länkar skapades. %@ fungerar normalt från den externa enheten."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ மற்றும் அதன் தரவு (%@) வெளிப்புற இயக்ககத்திற்கு வெற்றிகரமாக நகர்த்தப்பட்டது.\nகுறியீட்டு இணைப்புகள் உருவாக்கப்பட்டன - %@ வெளிப்புற இயக்ககத்திலிருந்து சாதாரணமாக வேலை செய்யும்."
+            "value" : "%@ மற்றும் அதன் தரவு (%@) வெளிப்புற இயக்ககத்திற்கு வெற்றிகரமாக நகர்த்தப்பட்டது.\nகுறியீட்டு இணைப்புகள் உருவாக்கப்பட்டன. %@ வெளிப்புற இயக்ககத்திலிருந்து சாதாரணமாக வேலை செய்யும்."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已成功将 %@ 及其数据 (%@) 移动到外部驱动器。\n符号链接已创建 - %@ 将在外部驱动器上正常工作。"
+            "value" : "已成功将 %@ 及其数据 (%@) 移动到外部驱动器。\n符号链接已创建。%@ 将在外部驱动器上正常工作。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已成功將 %@ 及其資料 (%@) 移至外部磁碟機。\n符號連結已建立 - %@ 將在外部磁碟機上正常運作。"
+            "value" : "已成功將 %@ 及其資料 (%@) 移至外部磁碟機。\n符號連結已建立。%@ 將在外部磁碟機上正常運作。"
           }
         }
       }
