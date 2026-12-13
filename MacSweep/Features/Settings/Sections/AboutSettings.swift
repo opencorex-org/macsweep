@@ -89,7 +89,7 @@ public struct AboutSettings: View {
     }
 
     private var shortVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown"
     }
 
     private var versionText: String { "Version \(shortVersion)" }

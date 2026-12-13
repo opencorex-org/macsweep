@@ -5,6 +5,7 @@ public struct PrimaryButton: View {
     public let iconName: String?
     public let isLoading: Bool
     public let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
     @State private var isSpinnerRotating = false
 
     public init(
@@ -39,12 +40,12 @@ public struct PrimaryButton: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .frame(minHeight: 32)
-            .background(Color.msAccent)
-            .foregroundColor(.white)
+            .background(isEnabled ? Color.msAccent : Color.msAccent.opacity(0.35))
+            .foregroundColor(.white.opacity(isEnabled ? 1 : 0.75))
             .cornerRadius(8)
         }
         .buttonStyle(.plain)
         .disabled(isLoading)
-        .hoverEffect(scale: 1.02)
+        .hoverEffect(scale: isEnabled && !isLoading ? 1.02 : 1)
     }
 }

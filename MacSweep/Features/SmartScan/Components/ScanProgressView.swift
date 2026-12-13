@@ -6,6 +6,13 @@ public struct ScanProgressView: View {
     public let onPauseResume: (() -> Void)?
     public let onStop: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// Pause the repeating timeline animations when the app is not active so
+    /// background windows do not keep the display and WindowServer busy.
+    private var animationsPaused: Bool {
+        reduceMotion || isPaused || scenePhase != .active
+    }
 
     private var fractionCompleted: Double {
         min(max(progress?.fractionCompleted ?? 0, 0), 1)
@@ -30,7 +37,7 @@ public struct ScanProgressView: View {
                     .stroke(Color.primary.opacity(0.08), lineWidth: 8)
                     .frame(width: 130, height: 130)
 
-                TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion || isPaused)) { timeline in
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: animationsPaused)) { timeline in
                     Circle()
                         .trim(from: 0.04, to: 0.30)
                         .stroke(
@@ -73,6 +80,7 @@ public struct ScanProgressView: View {
                     Text("\(progress.scannedItemsCount) items found so far (\(progress.formattedScannedSize))")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.msSecondaryLabel)
+                        .monospacedDigit()
 
                     if !progress.currentPath.isEmpty {
                         Text(progress.currentPath)
@@ -129,10 +137,11 @@ public struct ScanProgressView: View {
         }
         .padding(40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .keepsDisplayAwake()
     }
 
     private var activeProgressBar: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion || isPaused || fractionCompleted >= 1)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: animationsPaused || fractionCompleted >= 1)) { timeline in
             GeometryReader { geometry in
                 let completedWidth = geometry.size.width * CGFloat(fractionCompleted)
                 let activityWidth = min(max(geometry.size.width * 0.16, 28), 80)

@@ -2,13 +2,14 @@ import SwiftUI
 
 public struct ActivityIndicatorView: View {
     public let size: CGFloat
+    @Environment(\.scenePhase) private var scenePhase
 
     public init(size: CGFloat = 30) {
         self.size = size
     }
 
     public var body: some View {
-        TimelineView(.animation) { context in
+        TimelineView(.animation(minimumInterval: nil, paused: scenePhase != .active)) { context in
             Circle()
                 .trim(from: 0.08, to: 0.78)
                 .stroke(
@@ -49,5 +50,6 @@ public struct LoadingView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .keepsDisplayAwake()
     }
 }

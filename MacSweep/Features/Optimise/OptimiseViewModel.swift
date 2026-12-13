@@ -11,6 +11,7 @@ public final class OptimiseViewModel: ObservableObject {
     @Published public private(set) var lastCleanResult: CleanResult?
     @Published public private(set) var verifiedBytesFreed: Int64?
     @Published public var items: [CleanupItem] = []
+    @Published public var filterText: String = ""
 
     private let environment: AppEnvironment
     private var scanControl: ScanControl?
@@ -18,6 +19,17 @@ public final class OptimiseViewModel: ObservableObject {
 
     public init(environment: AppEnvironment) {
         self.environment = environment
+    }
+
+    /// Items matching the current search text, or every item when the search is empty.
+    public var filteredItems: [CleanupItem] {
+        let query = filterText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return items }
+        return items.filter {
+            $0.name.localizedCaseInsensitiveContains(query)
+                || $0.url.path.localizedCaseInsensitiveContains(query)
+                || $0.category.displayName.localizedCaseInsensitiveContains(query)
+        }
     }
 
     public var selectedItems: [CleanupItem] { items.filter(\.isSelected) }
@@ -35,6 +47,7 @@ public final class OptimiseViewModel: ObservableObject {
         lastCleanResult = nil
         verifiedBytesFreed = nil
         items = []
+        filterText = ""
         scanProgress = ScanProgress(totalCategoriesCount: CleanupCategory.allCases.count)
 
         let task = Task { [environment, weak self] in
@@ -76,21 +89,40 @@ public final class OptimiseViewModel: ObservableObject {
     }
 
     public func selectAll() {
-        for index in items.indices { items[index].isSelected = true }
+        updateSelection { _ in true }
     }
 
     public func deselectAll() {
-        for index in items.indices { items[index].isSelected = false }
+        updateSelection { _ in false }
     }
 
     public func toggle(_ item: CleanupItem) {
         guard let index = items.firstIndex(where: { $0.id == item.id }) else { return }
-        items[index].isSelected.toggle()
+        var updated = items
+        updated[index].isSelected.toggle()
+        items = updated
     }
 
     public func setSelection(for category: CleanupCategory, isSelected: Bool) {
-        for index in items.indices where items[index].category == category {
-            items[index].isSelected = isSelected
+        updateSelection { $0.category == category ? isSelected : $0.isSelected }
+    }
+
+    /// Applies a selection change to the whole result set with a single publish,
+    /// so selecting thousands of rows does not trigger a view update per row.
+    private func updateSelection(_ transform: (CleanupItem) -> Bool) {
+        var updated = items
+        var changed = false
+
+        for index in updated.indices {
+            let isSelected = transform(updated[index])
+            if updated[index].isSelected != isSelected {
+                updated[index].isSelected = isSelected
+                changed = true
+            }
+        }
+
+        if changed {
+            items = updated
         }
     }
 

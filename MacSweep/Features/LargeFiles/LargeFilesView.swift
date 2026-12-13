@@ -155,11 +155,29 @@ public struct LargeFilesView: View {
 
                 Button("Select All") { viewModel.selectAll() }
                     .buttonStyle(.borderless)
+                    .disabled(viewModel.selectedCount == viewModel.files.count)
                 Button("Deselect All") { viewModel.deselectAll() }
                     .buttonStyle(.borderless)
+                    .disabled(viewModel.selectedCount == 0)
             }
             .font(.system(size: 11, weight: .medium))
             .padding(16)
+
+            HStack(spacing: 10) {
+                FilterField(text: $viewModel.filterText, placeholder: "Filter by name, folder, or type")
+                    .frame(maxWidth: 320)
+
+                if !viewModel.filterText.isEmpty {
+                    Text("\(viewModel.filteredFiles.count) of \(viewModel.files.count) shown")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundColor(.msSecondaryLabel)
+                        .monospacedDigit()
+                }
+
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 12)
 
             if let message = viewModel.lastActionMessage {
                 HStack(spacing: 8) {
@@ -179,17 +197,27 @@ public struct LargeFilesView: View {
 
             Divider()
 
-            List {
-                ForEach(viewModel.files) { file in
-                    LargeFileRow(
-                        file: file,
-                        onToggle: { viewModel.toggleFileSelection(file) },
-                        onOpen: { viewModel.openFile(file) },
-                        onReveal: { viewModel.revealInFinder(file) }
-                    )
+            if viewModel.filteredFiles.isEmpty {
+                EmptyStateView(
+                    title: "No Matching Files",
+                    subtitle: "No large files match “\(viewModel.filterText)”. Try a different name, folder, or type.",
+                    iconName: "line.3.horizontal.decrease.circle",
+                    buttonTitle: "Clear Search",
+                    buttonAction: { viewModel.filterText = "" }
+                )
+            } else {
+                List {
+                    ForEach(viewModel.filteredFiles) { file in
+                        LargeFileRow(
+                            file: file,
+                            onToggle: { viewModel.toggleFileSelection(file) },
+                            onOpen: { viewModel.openFile(file) },
+                            onReveal: { viewModel.revealInFinder(file) }
+                        )
+                    }
                 }
+                .listStyle(.inset)
             }
-            .listStyle(.inset)
         }
     }
 
@@ -203,6 +231,7 @@ public struct LargeFilesView: View {
                     .foregroundColor(.msSecondaryLabel)
                 Text(value)
                     .font(.system(size: 13, weight: .bold))
+                    .monospacedDigit()
                     .foregroundColor(.msLabel)
             }
         }
@@ -240,6 +269,7 @@ private struct LargeFileScanProgressView: View {
                 Text("\(progress?.scannedFilesCount ?? 0) files inspected • \(progress?.foundFilesCount ?? 0) large files found")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(.msSecondaryLabel)
+                    .monospacedDigit()
 
                 if let path = progress?.currentPath, !path.isEmpty {
                     Text(path)
@@ -267,5 +297,6 @@ private struct LargeFileScanProgressView: View {
         }
         .padding(40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .keepsDisplayAwake()
     }
 }

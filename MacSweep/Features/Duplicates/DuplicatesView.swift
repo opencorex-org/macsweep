@@ -24,6 +24,11 @@ public struct DuplicatesView: View {
                 Spacer()
 
                 if !viewModel.groups.isEmpty {
+                    SecondaryButton(title: "Scan Again", iconName: "arrow.clockwise") {
+                        Task { await viewModel.scanForDuplicates(exclusions: environment.exclusionService) }
+                    }
+                    .disabled(viewModel.isScanning)
+
                     Menu("Auto Select") {
                         Button("Keep Newest (Select Older)") {
                             viewModel.selectAllExceptNewest()
@@ -31,6 +36,11 @@ public struct DuplicatesView: View {
                         Button("Keep Oldest (Select Newer)") {
                             viewModel.selectAllExceptOldest()
                         }
+                        Divider()
+                        Button("Deselect All") {
+                            viewModel.deselectAll()
+                        }
+                        .disabled(viewModel.selectedFilesCount == 0)
                     }
                     .menuStyle(.borderlessButton)
 
@@ -44,7 +54,7 @@ public struct DuplicatesView: View {
                     .disabled(viewModel.selectedFilesCount == 0)
                 } else {
                     PrimaryButton(
-                        title: "Scan Duplicates",
+                        title: viewModel.hasScanned ? "Scan Again" : "Scan Duplicates",
                         iconName: "magnifyingglass",
                         isLoading: viewModel.isScanning
                     ) {
@@ -55,26 +65,66 @@ public struct DuplicatesView: View {
             .padding(16)
             .background(Color.msSecondaryBackground)
 
+            if !viewModel.groups.isEmpty {
+                HStack(spacing: 10) {
+                    FilterField(text: $viewModel.filterText, placeholder: "Filter duplicates by file name or path")
+                        .frame(maxWidth: 320)
+
+                    if !viewModel.filterText.isEmpty {
+                        Text("\(viewModel.filteredGroups.count) of \(viewModel.groups.count) groups shown")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(.msSecondaryLabel)
+                            .monospacedDigit()
+                    }
+
+                    Spacer()
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+            }
+
             Divider()
 
             if viewModel.isScanning {
                 LoadingView(title: "Scanning for Duplicate Files...", subtitle: "Calculating content hashes")
             } else if viewModel.groups.isEmpty {
+                if viewModel.hasScanned {
+                    EmptyStateView(
+                        title: "No Duplicate Files Found",
+                        subtitle: "This scan found no duplicate files. Try scanning again after adding files, or choose different folders.",
+                        iconName: "checkmark.shield.fill",
+                        buttonTitle: "Scan Again",
+                        buttonAction: {
+                            Task { await viewModel.scanForDuplicates(exclusions: environment.exclusionService) }
+                        }
+                    )
+                } else {
+                    EmptyStateView(
+                        title: "Find Duplicate Files",
+                        subtitle: "Scan your user folders to locate duplicate documents, photos, or downloads.",
+                        iconName: "doc.on.doc.fill",
+                        buttonTitle: "Start Duplicates Scan",
+                        buttonAction: {
+                            Task { await viewModel.scanForDuplicates(exclusions: environment.exclusionService) }
+                        }
+                    )
+                }
+            } else if viewModel.filteredGroups.isEmpty {
                 EmptyStateView(
-                    title: "No Duplicates Scanned",
-                    subtitle: "Scan your user folders to locate duplicate documents, photos, or downloads.",
-                    iconName: "doc.on.doc.fill",
-                    buttonTitle: "Start Duplicates Scan",
-                    buttonAction: {
-                        Task { await viewModel.scanForDuplicates(exclusions: environment.exclusionService) }
-                    }
+                    title: "No Matching Duplicates",
+                    subtitle: "No duplicate groups match “\(viewModel.filterText)”. Try a different file name or path.",
+                    iconName: "line.3.horizontal.decrease.circle",
+                    buttonTitle: "Clear Search",
+                    buttonAction: { viewModel.filterText = "" }
                 )
             } else {
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(viewModel.groups) { group in
+                        ForEach(viewModel.filteredGroups) { group in
                             DuplicateGroupView(group: group) { fileID in
                                 viewModel.toggleFileSelection(groupID: group.id, fileID: fileID)
+                            } onToggleGroup: { isSelected in
+                                viewModel.setSelection(forGroupID: group.id, isSelected: isSelected)
                             }
                         }
                     }

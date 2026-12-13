@@ -80,7 +80,7 @@ public final class AppFolderMoverService: Sendable {
         var definitions: [(appName: String, icon: String, color: String, description: String, path: URL, category: String)] = [
             (
                 "Xcode", "hammer.fill", "007AFF",
-                "Compiled build products – safe to rebuild any time.",
+                "Compiled build products, safe to rebuild any time.",
                 library.appendingPathComponent("Developer/Xcode/DerivedData"),
                 "DerivedData"
             ),

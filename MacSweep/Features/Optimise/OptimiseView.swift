@@ -126,33 +126,59 @@ public struct OptimiseView: View {
 
                 HStack(spacing: 14) {
                     Button("Select All") { viewModel.selectAll() }
+                        .disabled(viewModel.selectedCount == viewModel.items.count)
                     Button("Deselect All") { viewModel.deselectAll() }
+                        .disabled(viewModel.selectedCount == 0)
                     Spacer()
                     Text("\(viewModel.selectedCount) selected • \(ByteFormatter.format(viewModel.selectedBytes))")
                         .foregroundColor(.msSecondaryLabel)
+                        .monospacedDigit()
                 }
                 .buttonStyle(.borderless)
                 .font(.system(size: 11, weight: .medium))
+
+                HStack(spacing: 10) {
+                    FilterField(text: $viewModel.filterText, placeholder: "Filter by name, path, or category")
+                        .frame(maxWidth: 320)
+
+                    if !viewModel.filterText.isEmpty {
+                        Text("\(viewModel.filteredItems.count) of \(viewModel.items.count) shown")
+                            .foregroundColor(.msSecondaryLabel)
+                            .monospacedDigit()
+                    }
+
+                    Spacer()
+                }
             }
             .padding(16)
             .background(Color.msSecondaryBackground)
 
             Divider()
 
-            List {
-                let grouped = Dictionary(grouping: viewModel.items, by: \.category)
-                ForEach(grouped.keys.sorted { $0.displayName < $1.displayName }, id: \.self) { category in
-                    let categoryItems = grouped[category] ?? []
-                    Section {
-                        ForEach(categoryItems) { item in
-                            ScanResultRow(item: item) { viewModel.toggle(item) }
+            if viewModel.filteredItems.isEmpty {
+                EmptyStateView(
+                    title: "No Matching Items",
+                    subtitle: "No recommendations match “\(viewModel.filterText)”. Try a different name, path, or category.",
+                    iconName: "line.3.horizontal.decrease.circle",
+                    buttonTitle: "Clear Search",
+                    buttonAction: { viewModel.filterText = "" }
+                )
+            } else {
+                List {
+                    let grouped = Dictionary(grouping: viewModel.filteredItems, by: \.category)
+                    ForEach(CleanupCategory.allCases.filter { grouped[$0]?.isEmpty == false }, id: \.self) { category in
+                        let categoryItems = grouped[category] ?? []
+                        Section {
+                            ForEach(categoryItems) { item in
+                                ScanResultRow(item: item) { viewModel.toggle(item) }
+                            }
+                        } header: {
+                            OptimiseCategoryHeader(category: category, viewModel: viewModel)
                         }
-                    } header: {
-                        OptimiseCategoryHeader(category: category, items: categoryItems, viewModel: viewModel)
                     }
                 }
+                .listStyle(.inset)
             }
-            .listStyle(.inset)
         }
     }
 
@@ -186,23 +212,31 @@ public struct OptimiseView: View {
 
 private struct OptimiseCategoryHeader: View {
     let category: CleanupCategory
-    let items: [CleanupItem]
     @ObservedObject var viewModel: OptimiseViewModel
 
+    private var items: [CleanupItem] {
+        viewModel.items.filter { $0.category == category }
+    }
+
+    private var selectedCount: Int {
+        items.filter(\.isSelected).count
+    }
+
     var body: some View {
-        HStack {
-            Toggle("", isOn: Binding(
-                get: { items.allSatisfy(\.isSelected) },
-                set: { viewModel.setSelection(for: category, isSelected: $0) }
-            ))
-            .labelsHidden()
-            .toggleStyle(.checkbox)
+        HStack(spacing: 8) {
+            SelectionCheckbox(
+                state: SelectionCheckbox.state(selected: selectedCount, total: items.count),
+                label: category.displayName
+            ) {
+                viewModel.setSelection(for: category, isSelected: selectedCount < items.count)
+            }
             Image(systemName: category.iconName).foregroundColor(category.tintColor)
             Text(LocalizedStringKey(category.displayName)).font(.system(size: 12, weight: .bold))
             Spacer()
             Text(ByteFormatter.format(items.reduce(0) { $0 + $1.size }))
                 .font(.system(size: 11))
                 .foregroundColor(.msSecondaryLabel)
+                .monospacedDigit()
         }
     }
 }

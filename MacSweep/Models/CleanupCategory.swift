@@ -8,6 +8,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
     case trash
     case developerXcode
     case developerGradle
+    case developerAndroid
     case developerNode
     case developerHomebrew
     case developerDocker
@@ -26,6 +27,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
         case .trash: return "Trash"
         case .developerXcode: return "Xcode Caches"
         case .developerGradle: return "Gradle Caches"
+        case .developerAndroid: return "Android Studio & SDK"
         case .developerNode: return "Node.js Caches"
         case .developerHomebrew: return "Homebrew Cache"
         case .developerDocker: return "Docker Data"
@@ -44,6 +46,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
         case .trash: return "Items in Trash"
         case .developerXcode: return "DerivedData, archives, and simulator caches"
         case .developerGradle: return "Gradle build caches and wrapper downloads"
+        case .developerAndroid: return "Studio caches, SDK platforms, emulator images, and settings"
         case .developerNode: return "npm, pnpm, Yarn, and Bun caches"
         case .developerHomebrew: return "Downloaded bottles and formula caches"
         case .developerDocker: return "Docker desktop build caches"
@@ -62,6 +65,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
         case .trash: return "trash"
         case .developerXcode: return "hammer"
         case .developerGradle: return "shippingbox"
+        case .developerAndroid: return "candybarphone"
         case .developerNode: return "cube.box"
         case .developerHomebrew: return "mug"
         case .developerDocker: return "cube.transparent"
@@ -80,6 +84,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
         case .trash: return .orange
         case .developerXcode: return .indigo
         case .developerGradle: return .green
+        case .developerAndroid: return Color("3DDC84")
         case .developerNode: return .mint
         case .developerHomebrew: return .brown
         case .developerDocker: return .cyan
@@ -96,7 +101,7 @@ public nonisolated enum CleanupCategory: String, Codable, CaseIterable, Identifi
         case .systemCache, .userLogs, .developerGradle, .developerNode,
              .developerHomebrew, .developerDocker:
             return .safe
-        case .trash, .developerXcode, .browserPrivacy, .largeFiles, .duplicates:
+        case .trash, .developerXcode, .developerAndroid, .browserPrivacy, .largeFiles, .duplicates:
             return .caution
         case .applicationLeftovers:
             return .high

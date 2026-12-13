@@ -2,6 +2,24 @@
 
 All notable changes to MacSweep are documented here.
 
+## [1.3.2] - 2026-12-13
+
+### Added
+
+- Android Studio and Android SDK cleanup in Developer Cleaner, covering safe caches and logs plus optionally selected SDK components, emulator images, and IDE settings.
+- Search fields for filtering results in Scan, Large Files, Duplicates, Optimise, Privacy, and Developer Cleaner.
+- Row context menus with Show in Finder and Copy Path so items can be verified before cleanup.
+- Display sleep and App Nap prevention while scans and cleanups are running.
+
+### Changed
+
+- Selecting and deselecting large result sets now updates in a single pass, keeping the UI responsive.
+- Updated localized strings and cleaned up user-facing punctuation.
+
+### Fixed
+
+- Prevent cleanup failures by dropping nested items already covered by a selected parent directory.
+
 ## [1.3.1] - 2026-11-22
 
 ### Added

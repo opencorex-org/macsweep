@@ -11,6 +11,7 @@ public actor ScanEngine {
     private let trashScanner = TrashScanner()
     private let xcodeScanner = XcodeScanner()
     private let gradleScanner = GradleScanner()
+    private let androidScanner = AndroidScanner()
     private let nodeScanner = NodeScanner()
     private let homebrewScanner = HomebrewScanner()
     private let dockerScanner = DockerScanner()
@@ -108,7 +109,7 @@ public actor ScanEngine {
         let runningBytes = OSAllocatedUnfairLock(initialState: Int64(0))
         let runningCount = OSAllocatedUnfairLock(initialState: 0)
         let completedCategories = OSAllocatedUnfairLock(initialState: 0)
-        let totalCategories = 8
+        let totalCategories = 9
 
         let lastProgressTime = OSAllocatedUnfairLock(initialState: ContinuousClock.now)
         let makeProgress: @Sendable (CleanupCategory, String) -> Void = { category, path in
@@ -140,6 +141,7 @@ public actor ScanEngine {
             group.addTask { await self.trashScanner.scan(onProgress: { makeProgress(.trash, $0) }, control: control) }
             group.addTask { await self.xcodeScanner.scan(onProgress: { makeProgress(.developerXcode, $0) }, control: control) }
             group.addTask { await self.gradleScanner.scan(onProgress: { makeProgress(.developerGradle, $0) }, control: control) }
+            group.addTask { await self.androidScanner.scan(onProgress: { makeProgress(.developerAndroid, $0) }, control: control) }
             group.addTask { await self.nodeScanner.scan(onProgress: { makeProgress(.developerNode, $0) }, control: control) }
             group.addTask { await self.homebrewScanner.scan(onProgress: { makeProgress(.developerHomebrew, $0) }, control: control) }
             group.addTask { await self.dockerScanner.scan(onProgress: { makeProgress(.developerDocker, $0) }, control: control) }
@@ -211,12 +213,12 @@ public actor ScanEngine {
     }
 
     private func deduplicatedByPath(_ items: [CleanupItem]) -> [CleanupItem] {
-        var unique: [String: CleanupItem] = [:]
+        var unique: [String: (item: CleanupItem, path: String)] = [:]
 
         for item in items {
             let path = item.url.standardizedFileURL.resolvingSymlinksInPath().path
-            guard let existing = unique[path] else {
-                unique[path] = item
+            guard let existing = unique[path]?.item else {
+                unique[path] = (item, path)
                 continue
             }
 
@@ -228,10 +230,35 @@ public actor ScanEngine {
             } else {
                 preferred = existing
             }
-            unique[path] = preferred
+            unique[path] = (preferred, path)
         }
 
-        return Array(unique.values)
+        // A directory item covers everything beneath it. Drop nested items so
+        // cleaning a parent cannot race with (and fail on) one of its children.
+        let ordered = unique.values.sorted { $0.path.count < $1.path.count }
+        var kept: [CleanupItem] = []
+        var keptDirectories = Set<String>()
+
+        for entry in ordered {
+            var ancestor = entry.path
+            var isNested = false
+
+            while let slash = ancestor.lastIndex(of: "/"), slash != ancestor.startIndex {
+                ancestor = String(ancestor[ancestor.startIndex..<slash])
+                if keptDirectories.contains(ancestor) {
+                    isNested = true
+                    break
+                }
+            }
+
+            guard !isNested else { continue }
+            kept.append(entry.item)
+            if entry.item.isDirectory {
+                keptDirectories.insert(entry.path)
+            }
+        }
+
+        return kept
     }
 
     /// Runs a developer-only scan targeting dev tool caches.
@@ -244,7 +271,7 @@ public actor ScanEngine {
         let runningBytes = OSAllocatedUnfairLock(initialState: Int64(0))
         let runningCount = OSAllocatedUnfairLock(initialState: 0)
         let completedCategories = OSAllocatedUnfairLock(initialState: 0)
-        let totalCategories = 5
+        let totalCategories = 6
 
         let lastProgressTime = OSAllocatedUnfairLock(initialState: ContinuousClock.now)
         let makeProgress: @Sendable (CleanupCategory, String) -> Void = { category, path in
@@ -269,6 +296,7 @@ public actor ScanEngine {
         await withTaskGroup(of: [ScanItem].self) { group in
             group.addTask { await self.xcodeScanner.scan(onProgress: { makeProgress(.developerXcode, $0) }, control: control) }
             group.addTask { await self.gradleScanner.scan(onProgress: { makeProgress(.developerGradle, $0) }, control: control) }
+            group.addTask { await self.androidScanner.scan(onProgress: { makeProgress(.developerAndroid, $0) }, control: control) }
             group.addTask { await self.nodeScanner.scan(onProgress: { makeProgress(.developerNode, $0) }, control: control) }
             group.addTask { await self.homebrewScanner.scan(onProgress: { makeProgress(.developerHomebrew, $0) }, control: control) }
             group.addTask { await self.dockerScanner.scan(onProgress: { makeProgress(.developerDocker, $0) }, control: control) }

@@ -55,15 +55,27 @@ public struct PrivacyView: View {
             if viewModel.isScanning {
                 LoadingView(title: "Scanning Browser Data...", subtitle: "Checking Safari, Chrome, Firefox, Arc, Edge, Brave, Opera, and Vivaldi")
             } else if viewModel.items.isEmpty {
-                EmptyStateView(
-                    title: "No Privacy Items Scanned",
-                    subtitle: "Protect your privacy by scanning and clearing web browser caches and local cookies.",
-                    iconName: "hand.raised.fill",
-                    buttonTitle: "Scan Privacy Data",
-                    buttonAction: {
-                        Task { await viewModel.scanPrivacyItems() }
-                    }
-                )
+                if viewModel.hasScanned {
+                    EmptyStateView(
+                        title: "No Privacy Data Found",
+                        subtitle: "No browser caches or tracking artifacts were found. Browsers may already be clean, or the browser privacy category may be ignored in Settings.",
+                        iconName: "checkmark.shield.fill",
+                        buttonTitle: "Scan Again",
+                        buttonAction: {
+                            Task { await viewModel.scanPrivacyItems() }
+                        }
+                    )
+                } else {
+                    EmptyStateView(
+                        title: "Scan Browser Privacy Data",
+                        subtitle: "Protect your privacy by scanning and clearing web browser caches and local cookies.",
+                        iconName: "hand.raised.fill",
+                        buttonTitle: "Scan Privacy Data",
+                        buttonAction: {
+                            Task { await viewModel.scanPrivacyItems() }
+                        }
+                    )
+                }
             } else {
                 List {
                     ForEach(viewModel.items) { item in

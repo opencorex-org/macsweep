@@ -8,12 +8,16 @@ public struct DuplicateFileRow: View {
 
     public var body: some View {
         HStack(spacing: 12) {
-            Toggle("", isOn: Binding(
-                get: { file.isSelected },
-                set: { _ in onToggle() }
-            ))
-            .labelsHidden()
-            .toggleStyle(.checkbox)
+            Button(action: onToggle) {
+                Image(systemName: file.isSelected ? "checkmark.square.fill" : "square")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(file.isSelected ? .msAccent : .msSecondaryLabel)
+                    .frame(width: 16)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(file.name))
+            .accessibilityValue(Text(file.isSelected ? "Selected" : "Not selected"))
 
             Image(nsImage: NSWorkspace.shared.icon(forFile: file.url.path))
                 .resizable()
@@ -49,6 +53,7 @@ public struct DuplicateFileRow: View {
                 Text(ByteFormatter.format(fileSize))
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(.msLabel)
+                    .monospacedDigit()
 
                 Text(AppDateFormatter.relative(file.modificationDate))
                     .font(.system(size: 10))
@@ -58,9 +63,14 @@ public struct DuplicateFileRow: View {
         .padding(.vertical, 4)
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { NSWorkspace.shared.open(file.url) }
+        .listRowBackground(file.isSelected ? Color.msAccent.opacity(0.06) : Color.clear)
         .contextMenu {
             Button("Open Preview") { NSWorkspace.shared.open(file.url) }
             Button("Reveal in Finder") { NSWorkspace.shared.activateFileViewerSelecting([file.url]) }
+            Button("Copy Path", systemImage: "doc.on.doc") {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(file.url.path, forType: .string)
+            }
         }
     }
 }

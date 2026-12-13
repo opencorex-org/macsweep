@@ -41,7 +41,7 @@ public struct SmartScanView: View {
                 )
             } else if viewModel.items.isEmpty {
                 EmptyStateView(
-                    title: "Scan Complete — Your Mac Is Clean",
+                    title: "Scan Complete: Your Mac Is Clean",
                     subtitle: "No cleanup items were found. Nothing will be removed without your review and approval.",
                     iconName: "checkmark.shield.fill",
                     buttonTitle: "Scan Again",
@@ -100,18 +100,35 @@ public struct SmartScanView: View {
                             }
                             .buttonStyle(.borderless)
                             .font(.system(size: 11, weight: .medium))
+                            .disabled(viewModel.selectedCount == viewModel.items.count)
 
                             Button("Deselect All") {
                                 viewModel.deselectAll()
                             }
                             .buttonStyle(.borderless)
                             .font(.system(size: 11, weight: .medium))
+                            .disabled(viewModel.selectedCount == 0)
 
                             Spacer()
 
                             Text("\(viewModel.selectedCount) of \(viewModel.items.count) selected • \(ByteFormatter.format(viewModel.selectedBytes))")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(.msSecondaryLabel)
+                                .monospacedDigit()
+                        }
+
+                        HStack(spacing: 10) {
+                            FilterField(text: $viewModel.filterText, placeholder: "Filter by name, path, or category")
+                                .frame(maxWidth: 320)
+
+                            if !viewModel.filterText.isEmpty {
+                                Text("\(viewModel.filteredItems.count) of \(viewModel.items.count) shown")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundColor(.msSecondaryLabel)
+                                    .monospacedDigit()
+                            }
+
+                            Spacer()
                         }
                     }
                     .padding(16)
@@ -120,19 +137,30 @@ public struct SmartScanView: View {
                     Divider()
 
                     // Content List
-                    List {
-                        let grouped = Dictionary(grouping: viewModel.items, by: \.category)
-                        ForEach(Array(grouped.keys), id: \.self) { category in
-                            Section(header: ScanCategoryHeader(category: category, items: grouped[category] ?? [], viewModel: viewModel)) {
-                                ForEach(grouped[category] ?? []) { item in
-                                    ScanResultRow(item: item) {
-                                        viewModel.toggleItemSelection(item)
+                    if viewModel.filteredItems.isEmpty {
+                        EmptyStateView(
+                            title: "No Matching Items",
+                            subtitle: "No results match “\(viewModel.filterText)”. Try a different name, path, or category.",
+                            iconName: "line.3.horizontal.decrease.circle",
+                            buttonTitle: "Clear Search",
+                            buttonAction: { viewModel.filterText = "" }
+                        )
+                    } else {
+                        List {
+                            let grouped = Dictionary(grouping: viewModel.filteredItems, by: \.category)
+                            ForEach(CleanupCategory.allCases.filter { grouped[$0]?.isEmpty == false }, id: \.self) { category in
+                                let categoryItems = grouped[category] ?? []
+                                Section(header: ScanCategoryHeader(category: category, viewModel: viewModel)) {
+                                    ForEach(categoryItems) { item in
+                                        ScanResultRow(item: item) {
+                                            viewModel.toggleItemSelection(item)
+                                        }
                                     }
                                 }
                             }
                         }
+                        .listStyle(.inset)
                     }
-                    .listStyle(.inset)
                 }
             }
         }
@@ -161,21 +189,24 @@ public struct SmartScanView: View {
 
 private struct ScanCategoryHeader: View {
     let category: CleanupCategory
-    let items: [CleanupItem]
     @ObservedObject var viewModel: SmartScanViewModel
 
-    var isAllSelected: Bool {
-        items.allSatisfy(\.isSelected)
+    private var items: [CleanupItem] {
+        viewModel.items.filter { $0.category == category }
+    }
+
+    private var selectedCount: Int {
+        items.filter(\.isSelected).count
     }
 
     var body: some View {
-        HStack {
-            Toggle("", isOn: Binding(
-                get: { isAllSelected },
-                set: { viewModel.toggleCategorySelection(category, isSelected: $0) }
-            ))
-            .labelsHidden()
-            .toggleStyle(.checkbox)
+        HStack(spacing: 8) {
+            SelectionCheckbox(
+                state: SelectionCheckbox.state(selected: selectedCount, total: items.count),
+                label: category.displayName
+            ) {
+                viewModel.toggleCategorySelection(category, isSelected: selectedCount < items.count)
+            }
 
             Image(systemName: category.iconName)
                 .foregroundColor(category.tintColor)
@@ -188,6 +219,7 @@ private struct ScanCategoryHeader: View {
             Text(ByteFormatter.format(items.reduce(0) { $0 + $1.size }))
                 .font(.system(size: 12))
                 .foregroundColor(.msSecondaryLabel)
+                .monospacedDigit()
         }
     }
 }
