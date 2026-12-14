@@ -145,6 +145,7 @@ public struct ScanSummaryView: View {
                 .cornerRadius(8)
             }
             .buttonStyle(.plain)
+            .pointerCursor()
         }
         .padding(40)
         .msCenteredScrollable()

@@ -37,6 +37,7 @@ public struct StorageRow: View {
         .background(isSelected ? Color.msAccent.opacity(0.12) : Color.clear)
         .cornerRadius(6)
         .contentShape(Rectangle())
+        .pointerCursor()
         .onTapGesture {
             onSelect()
         }

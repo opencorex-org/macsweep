@@ -44,6 +44,7 @@ public struct StartupItemRow: View {
                 set: { _ in onToggle() }
             ))
             .labelsHidden()
+            .pointerCursor()
             .toggleStyle(.switch)
         }
         .padding(.vertical, 6)

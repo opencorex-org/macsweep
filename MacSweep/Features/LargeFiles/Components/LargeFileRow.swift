@@ -59,6 +59,7 @@ public struct LargeFileRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .pointerCursor()
             .accessibilityLabel(Text(file.name))
             .accessibilityValue(Text(file.isSelected ? "Selected" : "Not selected"))
 
@@ -86,6 +87,7 @@ public struct LargeFileRow: View {
                     .foregroundColor(.msSecondaryLabel)
             }
             .menuStyle(.borderlessButton)
+            .pointerCursor()
             .menuIndicator(.hidden)
             .fixedSize()
         }

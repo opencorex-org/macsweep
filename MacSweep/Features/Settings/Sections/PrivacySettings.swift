@@ -41,12 +41,14 @@ public struct PrivacySettings: View {
                                 permissionManager.requestFullDiskAccess()
                             }
                             .buttonStyle(.borderedProminent)
+                            .pointerCursor()
                         }
 
                         Button("Check Again") {
                             permissionManager.refreshPermissions()
                         }
                         .buttonStyle(.bordered)
+                        .pointerCursor()
 
                         Spacer()
                     }

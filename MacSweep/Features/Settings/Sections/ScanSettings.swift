@@ -50,6 +50,7 @@ public struct ScanSettings: View {
                                 viewModel.largeFileThresholdMB = size
                             }
                             .buttonStyle(.plain)
+                            .pointerCursor()
                             .font(.system(size: 10, weight: .medium))
                             .foregroundColor(viewModel.largeFileThresholdMB == size ? .orange : .msSecondaryLabel)
                             .padding(.horizontal, 11)
@@ -110,6 +111,7 @@ public struct ScanSettings: View {
                 }
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .disabled(delta < 0 ? viewModel.largeFileThresholdMB <= 10 : viewModel.largeFileThresholdMB >= 5000)
         .accessibilityLabel(delta < 0 ? "Decrease minimum file size" : "Increase minimum file size")
     }

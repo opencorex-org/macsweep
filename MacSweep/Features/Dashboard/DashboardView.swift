@@ -44,6 +44,7 @@ public struct DashboardView: View {
                                 )
                         }
                         .buttonStyle(.plain)
+                        .pointerCursor()
                         .hoverEffect(scale: 1.02)
                         .help("View MacSweep on GitHub")
                         .accessibilityLabel("View MacSweep source code on GitHub")
@@ -61,6 +62,7 @@ public struct DashboardView: View {
                                 )
                         }
                         .buttonStyle(.plain)
+                        .pointerCursor()
                         .hoverEffect(scale: 1.02)
                         .help("Sponsor MacSweep on GitHub")
 
@@ -100,6 +102,7 @@ public struct DashboardView: View {
                     Spacer()
                     Button("View Insights", systemImage: "waveform.path.ecg") { coordinator.navigate(to: .insights) }
                         .buttonStyle(.bordered)
+                        .pointerCursor()
                 }
                 .padding(14)
                 .background(Color.msSecondaryBackground, in: RoundedRectangle(cornerRadius: 12))

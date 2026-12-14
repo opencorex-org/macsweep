@@ -16,6 +16,7 @@ public struct DuplicateFileRow: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .pointerCursor()
             .accessibilityLabel(Text(file.name))
             .accessibilityValue(Text(file.isSelected ? "Selected" : "Not selected"))
 
@@ -62,11 +63,13 @@ public struct DuplicateFileRow: View {
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())
+        .contentShape(Rectangle())
+        .pointerCursor()
         .onTapGesture(count: 2) { NSWorkspace.shared.open(file.url) }
         .listRowBackground(file.isSelected ? Color.msAccent.opacity(0.06) : Color.clear)
         .contextMenu {
-            Button("Open Preview") { NSWorkspace.shared.open(file.url) }
-            Button("Reveal in Finder") { NSWorkspace.shared.activateFileViewerSelecting([file.url]) }
+            Button("Open Preview") { NSWorkspace.shared.open(file.url) }.pointerCursor()
+            Button("Reveal in Finder") { NSWorkspace.shared.activateFileViewerSelecting([file.url]) }.pointerCursor()
             Button("Copy Path", systemImage: "doc.on.doc") {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(file.url.path, forType: .string)

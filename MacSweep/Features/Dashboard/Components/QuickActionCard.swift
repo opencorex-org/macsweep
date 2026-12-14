@@ -73,6 +73,7 @@ public struct QuickActionCard: View {
             )
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .hoverEffect(scale: 1.01)
     }
 }

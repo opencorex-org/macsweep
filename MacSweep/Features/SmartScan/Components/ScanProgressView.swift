@@ -119,6 +119,7 @@ public struct ScanProgressView: View {
                                     .frame(minWidth: 78)
                             }
                             .buttonStyle(.borderedProminent)
+                            .pointerCursor()
                             .controlSize(.large)
                         }
 
@@ -128,6 +129,7 @@ public struct ScanProgressView: View {
                                     .frame(minWidth: 78)
                             }
                             .buttonStyle(.bordered)
+                            .pointerCursor()
                             .controlSize(.large)
                         }
                     }

@@ -103,7 +103,8 @@ public struct InsightsView: View {
         HStack(spacing: 8) {
             Button("Safe Clean", systemImage: "checkmark.shield.fill") { coordinator.navigate(to: .optimise) }
                 .buttonStyle(.borderedProminent)
-            Button("Analyse", systemImage: "arrow.clockwise") { Task { await viewModel.scan() } }
+                .pointerCursor()
+            Button("Analyse", systemImage: "arrow.clockwise") { Task { await viewModel.scan() } }.pointerCursor()
                 .disabled(viewModel.isScanning)
         }
     }
@@ -132,6 +133,7 @@ public struct InsightsView: View {
             }
         }
         .pickerStyle(.segmented)
+        .pointerCursor()
         .fixedSize(horizontal: true, vertical: false)
     }
 
@@ -149,6 +151,7 @@ public struct InsightsView: View {
             }
             .labelsHidden()
             .pickerStyle(.menu)
+            .pointerCursor()
             .frame(minWidth: 170)
         }
     }
@@ -173,14 +176,15 @@ public struct InsightsView: View {
             if item.size > 0 { Text(ByteFormatter.format(item.size)).font(.system(size: 11, weight: .medium)).frame(width: 76, alignment: .trailing) }
             Menu {
                 if let url = item.url {
-                    Button("Reveal in Finder", systemImage: "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
-                    Button("Ignore", systemImage: "eye.slash") { ignoreList.add(url); Task { await viewModel.scan() } }
+                    Button("Reveal in Finder", systemImage: "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }.pointerCursor()
+                    Button("Ignore", systemImage: "eye.slash") { ignoreList.add(url); Task { await viewModel.scan() } }.pointerCursor()
                 }
                 if item.kind == .snapshot {
-                    Button("Open Time Machine Settings", systemImage: "clock.arrow.circlepath") { openTimeMachineSettings() }
+                    Button("Open Time Machine Settings", systemImage: "clock.arrow.circlepath") { openTimeMachineSettings() }.pointerCursor()
                 }
             } label: { Image(systemName: "ellipsis.circle") }
             .menuStyle(.borderlessButton)
+            .pointerCursor()
             .frame(width: 28)
         }
         .padding(11)
@@ -197,7 +201,7 @@ public struct InsightsView: View {
                     Text("\(group.files.count) identical files").font(.system(size: 12, weight: .semibold))
                     Spacer()
                     Text(ByteFormatter.format(group.wastedSpace)).foregroundColor(.msSecondaryLabel)
-                    Button("Review") { coordinator.navigate(to: .duplicates) }.buttonStyle(.borderless)
+                    Button("Review") { coordinator.navigate(to: .duplicates) }.buttonStyle(.borderless).pointerCursor()
                 }
                 .padding(10).background(Color.msSecondaryBackground, in: RoundedRectangle(cornerRadius: 9))
             }
@@ -209,10 +213,10 @@ public struct InsightsView: View {
             HStack {
                 Label("Ignore List", systemImage: "eye.slash.fill").font(.system(size: 14, weight: .bold))
                 Spacer()
-                Button("Add Folder…", systemImage: "plus") { addIgnoredFolder() }.buttonStyle(.borderless)
+                Button("Add Folder…", systemImage: "plus") { addIgnoredFolder() }.buttonStyle(.borderless).pointerCursor()
             }
             ForEach(ignoreList.paths, id: \.self) { path in
-                HStack { Text(path).font(.system(size: 10)).lineLimit(1); Spacer(); Button("Remove") { ignoreList.remove(path); Task { await viewModel.scan() } }.buttonStyle(.borderless) }
+                HStack { Text(path).font(.system(size: 10)).lineLimit(1); Spacer(); Button("Remove") { ignoreList.remove(path); Task { await viewModel.scan() } }.buttonStyle(.borderless).pointerCursor() }
                     .padding(8).background(Color.msSecondaryBackground, in: RoundedRectangle(cornerRadius: 8))
             }
             Menu("Ignored Categories", systemImage: "square.grid.2x2") {
@@ -224,7 +228,9 @@ public struct InsightsView: View {
                     }
                 }
             }
+            .pointerCursor()
             .menuStyle(.borderlessButton)
+            .pointerCursor()
             if !ignoreList.categories.isEmpty {
                 Text(ignoreList.categories.map(\.displayName).sorted().joined(separator: " • "))
                     .font(.system(size: 10)).foregroundColor(.msSecondaryLabel)

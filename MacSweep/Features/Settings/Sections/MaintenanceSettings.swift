@@ -118,6 +118,7 @@ public struct MaintenanceSettings: View {
                         Task { await environment.automationService.runNow() }
                     }
                     .buttonStyle(.borderedProminent)
+                    .pointerCursor()
                     .disabled(environment.automationService.isRunning)
                 }
             }
@@ -134,6 +135,7 @@ public struct MaintenanceSettings: View {
                         Spacer()
                         Button { environment.exclusionService.remove(path) } label: { Image(systemName: "minus.circle") }
                             .buttonStyle(.plain)
+                            .pointerCursor()
                     }
                 }
                 Button("Add Folder…") {
@@ -144,6 +146,7 @@ public struct MaintenanceSettings: View {
                     if panel.runModal() == .OK { panel.urls.forEach(environment.exclusionService.add) }
                 }
                 .buttonStyle(.bordered)
+                .pointerCursor()
             }
         }
     }
@@ -160,6 +163,7 @@ public struct MaintenanceSettings: View {
                                 environment.customRuleService.rules[index].isEnabled = enabled
                             }
                         )).labelsHidden()
+                        .pointerCursor()
                         VStack(alignment: .leading, spacing: 2) {
                             Text(rule.name).font(.system(size: 11, weight: .semibold))
                             Text("\(rule.path) • .\(rule.fileExtension.isEmpty ? "any" : rule.fileExtension) • older than \(rule.minimumAgeDays)d")
@@ -168,6 +172,7 @@ public struct MaintenanceSettings: View {
                         Spacer()
                         Button { environment.customRuleService.rules.removeAll { $0.id == rule.id } } label: { Image(systemName: "trash") }
                             .buttonStyle(.plain)
+                            .pointerCursor()
                     }
                 }
                 Divider()
@@ -181,6 +186,7 @@ public struct MaintenanceSettings: View {
                         environment.customRuleService.add(name: ruleName, path: rulePath, fileExtension: ruleExtension.trimmingCharacters(in: CharacterSet(charactersIn: ".")), minimumAgeDays: ruleAge)
                         ruleName = ""; rulePath = ""; ruleExtension = ""
                     }
+                    .pointerCursor()
                 }
                 .textFieldStyle(.roundedBorder)
                 .font(.system(size: 10))
@@ -205,8 +211,9 @@ public struct MaintenanceSettings: View {
                             Text("\(entry.successCount) cleaned / \(entry.failureCount) failed").font(.system(size: 9)).foregroundColor(.msSecondaryLabel)
                         }
                     }
-                    Button("Clear History", role: .destructive) { environment.cleanupHistoryService.clear() }
+                    Button("Clear History", role: .destructive) { environment.cleanupHistoryService.clear() }.pointerCursor()
                         .buttonStyle(.borderless)
+                        .pointerCursor()
                 }
             }
             .font(.system(size: 11))
@@ -226,6 +233,7 @@ public struct MaintenanceSettings: View {
                     } catch { exportMessage = error.localizedDescription }
                 }
                 .buttonStyle(.bordered)
+                .pointerCursor()
             }
         }
     }

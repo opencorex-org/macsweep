@@ -22,6 +22,7 @@ public struct ScanCategoryRow: View {
             ))
             .labelsHidden()
             .toggleStyle(.checkbox)
+            .pointerCursor()
 
             ZStack {
                 Circle()
