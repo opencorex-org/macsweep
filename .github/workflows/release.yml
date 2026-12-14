@@ -76,6 +76,7 @@ jobs:
             "build/Release/MacSweep-$VERSION.dmg" \
             "build/Release/MacSweep-$VERSION.zip" \
             "build/Release/appcast.xml" \
+            "build/Release/MacSweep-$VERSION.md" \
             "build/Release/SHA256SUMS.txt" \
             --verify-tag \
             --title "MacSweep $RELEASE_VERSION" \
