@@ -93,6 +93,7 @@ public struct NotificationSettings: View {
                     environment.storageAlertService.snoozeAlerts()
                 }
                 .buttonStyle(.bordered)
+                .pointerCursor()
                 Spacer()
                 Text("Scheduled reminders continue after the snooze ends.")
                     .font(.system(size: 10)).foregroundColor(.msSecondaryLabel)
@@ -122,6 +123,7 @@ public struct NotificationSettings: View {
                         environment.storageAlertService.openNotificationSettings()
                     }
                     .buttonStyle(.bordered)
+                    .pointerCursor()
                 }
             }
             .padding(13)

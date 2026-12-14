@@ -50,6 +50,7 @@ public struct ApplicationRow: View {
         .background(isSelected ? Color.msAccent.opacity(0.12) : Color.clear)
         .cornerRadius(8)
         .contentShape(Rectangle())
+        .pointerCursor()
         .onTapGesture {
             onSelect()
         }

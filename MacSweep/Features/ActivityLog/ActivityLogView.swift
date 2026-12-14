@@ -48,8 +48,8 @@ public struct ActivityLogView: View {
             isPresented: $showingClearConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Clear History", role: .destructive) { store.clear() }
-            Button("Cancel", role: .cancel) {}
+            Button("Clear History", role: .destructive) { store.clear() }.pointerCursor()
+            Button("Cancel", role: .cancel) {}.pointerCursor()
         } message: {
             Text("This cannot be undone.")
         }
@@ -90,15 +90,18 @@ public struct ActivityLogView: View {
                     }
                 }
                 .pickerStyle(.menu)
+                .pointerCursor()
                 .frame(width: 150)
 
                 Button("Clear", systemImage: "trash") {
                     showingClearConfirmation = true
                 }
                 .disabled(store.entries.isEmpty)
+                .pointerCursor()
 
-                Button("Export", systemImage: "square.and.arrow.up") { exportReport() }
+                Button("Export", systemImage: "square.and.arrow.up") { exportReport() }.pointerCursor()
                     .disabled(store.entries.isEmpty)
+                    .pointerCursor()
             }
 
             HStack(spacing: 12) {

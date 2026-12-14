@@ -39,6 +39,7 @@ mkdir -p "$RELEASE_DIR"
 APP_PATH="$APP_PATH" DMG_PATH="$DMG_PATH" ./scripts/create-dmg.sh
 
 ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$UPDATE_ARCHIVE"
+cp RELEASE_NOTES.md "$RELEASE_DIR/MacSweep-$RELEASE_VERSION.md"
 
 APPCAST_INPUT="$(mktemp -d)"
 trap 'rm -rf "$APPCAST_INPUT"' EXIT
@@ -52,7 +53,7 @@ printf '%s' "$SPARKLE_PRIVATE_KEY" | "$SPARKLE_BIN/generate_appcast" \
   -o "$RELEASE_DIR/appcast.xml" \
   "$APPCAST_INPUT"
 
-shasum -a 256 "$DMG_PATH" "$UPDATE_ARCHIVE" > "$RELEASE_DIR/SHA256SUMS.txt"
+shasum -a 256 "$DMG_PATH" "$UPDATE_ARCHIVE" "$RELEASE_DIR/MacSweep-$RELEASE_VERSION.md" > "$RELEASE_DIR/SHA256SUMS.txt"
 
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
 

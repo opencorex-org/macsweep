@@ -37,6 +37,7 @@ public struct PrivacyItemRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .fileActionsContextMenu(for: item.path)
         .listRowBackground(item.isSelected ? Color.msAccent.opacity(0.06) : Color.clear)
         .accessibilityLabel(Text("\(item.browserName) \(item.title)"))

@@ -45,6 +45,7 @@ public struct PrimaryButton: View {
             .cornerRadius(8)
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .disabled(isLoading)
         .hoverEffect(scale: isEnabled && !isLoading ? 1.02 : 1)
     }

@@ -83,6 +83,7 @@ public struct LargeFilesView: View {
                 Text("> 1 GB").tag(Int64(1_000))
             }
             .pickerStyle(.menu)
+            .pointerCursor()
             .frame(width: 120)
             .disabled(viewModel.isScanning)
 
@@ -98,6 +99,7 @@ public struct LargeFilesView: View {
                 }
             }
             .disabled(!headerButtonStartsScan && viewModel.selectedCount == 0)
+            .pointerCursor()
         }
         .padding(16)
         .background(Color.msSecondaryBackground)
@@ -122,6 +124,7 @@ public struct LargeFilesView: View {
                 permissionManager.requestFullDiskAccess()
             }
             .buttonStyle(.bordered)
+            .pointerCursor()
             .controlSize(.small)
         }
         .padding(.horizontal, 16)
@@ -153,11 +156,13 @@ public struct LargeFilesView: View {
 
                 Spacer()
 
-                Button("Select All") { viewModel.selectAll() }
+                Button("Select All") { viewModel.selectAll() }.pointerCursor()
                     .buttonStyle(.borderless)
+                    .pointerCursor()
                     .disabled(viewModel.selectedCount == viewModel.files.count)
-                Button("Deselect All") { viewModel.deselectAll() }
+                Button("Deselect All") { viewModel.deselectAll() }.pointerCursor()
                     .buttonStyle(.borderless)
+                    .pointerCursor()
                     .disabled(viewModel.selectedCount == 0)
             }
             .font(.system(size: 11, weight: .medium))

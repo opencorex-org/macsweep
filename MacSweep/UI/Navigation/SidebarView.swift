@@ -33,6 +33,7 @@ public struct SidebarView: View {
                                 }
                             }
                             .tag(item)
+                            .pointerCursor()
                         }
                     }
                 }

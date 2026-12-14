@@ -50,6 +50,7 @@ public struct DeveloperToolRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .fileActionsContextMenu(for: item.url)
         .listRowBackground(item.isSelected ? Color.msAccent.opacity(0.06) : Color.clear)
         .accessibilityLabel(Text(item.name))

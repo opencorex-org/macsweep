@@ -122,6 +122,7 @@ public struct ApplicationDetailView: View {
                     .cornerRadius(8)
                 }
                 .buttonStyle(.plain)
+                .pointerCursor()
             }
         }
         .padding(16)

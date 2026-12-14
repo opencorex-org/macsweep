@@ -117,6 +117,7 @@ public struct AppMoverView: View {
                     insertion: .move(edge: .top).combined(with: .opacity),
                     removal: .opacity
                 ))
+                .pointerCursor()
         }
         .listStyle(.sidebar)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: viewModel.folders.map(\.id))
@@ -283,6 +284,7 @@ public struct AppMoverView: View {
                     .font(.system(size: 13, weight: .semibold))
             }
             .buttonStyle(.borderless)
+            .pointerCursor()
             .help("Rescan applications and folders")
         }
         .padding(14)
@@ -308,6 +310,7 @@ public struct AppMoverView: View {
                             .foregroundColor(.msSecondaryLabel)
                     }
                     .buttonStyle(.plain)
+                    .pointerCursor()
                 }
             }
             .padding(.horizontal, 8)
@@ -321,6 +324,7 @@ public struct AppMoverView: View {
                 Text("Data (\(viewModel.dataFoldersCount))").tag(AppMoverViewModel.Filter.dataFolders)
             }
             .pickerStyle(.segmented)
+            .pointerCursor()
             .controlSize(.small)
         }
         .padding(.horizontal, 12)
@@ -333,6 +337,7 @@ public struct AppMoverView: View {
             AppMoverItemRow(folder: folder)
                 .tag(folder.id)
                 .padding(.vertical, 2)
+                .pointerCursor()
         }
         .listStyle(.sidebar)
     }
@@ -545,6 +550,7 @@ public struct AppMoverView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
+            .pointerCursor()
             .controlSize(.regular)
         }
         .padding(14)
@@ -833,8 +839,9 @@ public struct AppMoverView: View {
                         }
                     }
 
-                    Button("Done") { viewModel.resetAfterMove() }
+                    Button("Done") { viewModel.resetAfterMove() }.pointerCursor()
                         .buttonStyle(.borderedProminent)
+                        .pointerCursor()
                 }
                 .padding(40)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1013,6 +1020,7 @@ private struct VolumePickerRow: View {
                 )
         )
         .contentShape(Rectangle())
+        .pointerCursor()
         .onTapGesture { onTap() }
         .animation(.spring(response: 0.25, dampingFraction: 0.8), value: isSelected)
     }

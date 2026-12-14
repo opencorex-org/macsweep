@@ -83,6 +83,7 @@ public struct FullScanView: View {
                         Label("Scan Again", systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(.bordered)
+                    .pointerCursor()
                     PrimaryButton(
                         title: "Clean \(ByteFormatter.format(viewModel.selectedBytes))",
                         iconName: "trash",
@@ -118,11 +119,13 @@ public struct FullScanView: View {
                 }
 
                 HStack(spacing: 14) {
-                    Button("Recommended Only") { viewModel.selectSafeOnly() }
-                    Button("Select All") { viewModel.selectAll() }
+                    Button("Recommended Only") { viewModel.selectSafeOnly() }.pointerCursor()
+                    Button("Select All") { viewModel.selectAll() }.pointerCursor()
                         .disabled(viewModel.selectedCount == viewModel.items.count)
-                    Button("Deselect All") { viewModel.deselectAll() }
+                        .pointerCursor()
+                    Button("Deselect All") { viewModel.deselectAll() }.pointerCursor()
                         .disabled(viewModel.selectedCount == 0)
+                        .pointerCursor()
                     Spacer()
                     Text("\(viewModel.selectedCount) selected • \(ByteFormatter.format(viewModel.selectedBytes)) of \(ByteFormatter.format(viewModel.totalBytes))")
                         .font(.system(size: 11, weight: .medium))
@@ -130,6 +133,7 @@ public struct FullScanView: View {
                         .monospacedDigit()
                 }
                 .buttonStyle(.borderless)
+                .pointerCursor()
                 .font(.system(size: 11, weight: .medium))
 
                 HStack(spacing: 10) {

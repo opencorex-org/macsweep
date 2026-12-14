@@ -116,6 +116,7 @@ public struct SettingsView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .pointerCursor()
                 }
             }
             .padding(.horizontal, 8)
@@ -193,6 +194,7 @@ private struct AppearanceSettings: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    .pointerCursor()
                     .labelsHidden()
                     .accessibilityLabel("Application theme")
 
@@ -340,6 +342,7 @@ struct SettingsToggleRow: View {
 
             Toggle(title, isOn: $isOn)
                 .labelsHidden()
+                .pointerCursor()
                 .toggleStyle(.switch)
                 .controlSize(.small)
         }
@@ -437,8 +440,10 @@ struct SettingsMenu<Content: View>: View {
                     .stroke(Color.msSeparator.opacity(0.55), lineWidth: 0.5)
             }
             .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .pointerCursor()
         }
         .menuStyle(.borderlessButton)
+        .pointerCursor()
         .menuIndicator(.hidden)
         .fixedSize()
     }

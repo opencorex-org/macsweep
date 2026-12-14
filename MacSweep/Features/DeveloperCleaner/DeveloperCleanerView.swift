@@ -133,6 +133,7 @@ public struct DeveloperCleanerView: View {
                     Label("Scan Again", systemImage: "arrow.clockwise")
                 }
                 .buttonStyle(.bordered)
+                .pointerCursor()
                 .disabled(viewModel.isCleaning)
 
                 PrimaryButton(
@@ -146,11 +147,13 @@ public struct DeveloperCleanerView: View {
             }
 
             HStack(spacing: 14) {
-                Button("Recommended Only") { viewModel.selectSafeOnly() }
-                Button("Select All") { viewModel.selectAll() }
+                Button("Recommended Only") { viewModel.selectSafeOnly() }.pointerCursor()
+                Button("Select All") { viewModel.selectAll() }.pointerCursor()
                     .disabled(viewModel.selectedCount == viewModel.items.count)
-                Button("Deselect All") { viewModel.deselectAll() }
+                    .pointerCursor()
+                Button("Deselect All") { viewModel.deselectAll() }.pointerCursor()
                     .disabled(viewModel.selectedCount == 0)
+                    .pointerCursor()
                 Spacer()
                 Text("\(viewModel.selectedCount) of \(viewModel.items.count) selected • \(ByteFormatter.format(viewModel.selectedBytes))")
                     .font(.system(size: 11, weight: .medium))
@@ -158,6 +161,7 @@ public struct DeveloperCleanerView: View {
                     .monospacedDigit()
             }
             .buttonStyle(.borderless)
+            .pointerCursor()
             .font(.system(size: 11, weight: .medium))
 
             HStack(spacing: 10) {
@@ -255,6 +259,7 @@ public struct DeveloperCleanerView: View {
                     .padding(.vertical, 8)
             }
             .buttonStyle(.borderedProminent)
+            .pointerCursor()
         }
         .padding(40)
         .msCenteredScrollable()

@@ -36,6 +36,7 @@ struct MacSweepApp: App {
                     environment.updateService.checkForUpdates()
                 }
                 .disabled(!environment.updateService.isConfigured)
+                .pointerCursor()
             }
         }
 

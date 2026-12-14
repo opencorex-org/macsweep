@@ -38,6 +38,7 @@ public struct SecondaryButton: View {
             )
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .hoverEffect(scale: isEnabled ? 1.02 : 1)
     }
 }

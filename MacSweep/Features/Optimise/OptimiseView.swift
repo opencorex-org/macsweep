@@ -116,6 +116,7 @@ public struct OptimiseView: View {
                         showingConfirmation = true
                     }
                     .disabled(viewModel.selectedCount == 0)
+                    .pointerCursor()
                 }
 
                 HStack(spacing: 12) {
@@ -125,16 +126,19 @@ public struct OptimiseView: View {
                 }
 
                 HStack(spacing: 14) {
-                    Button("Select All") { viewModel.selectAll() }
+                    Button("Select All") { viewModel.selectAll() }.pointerCursor()
                         .disabled(viewModel.selectedCount == viewModel.items.count)
-                    Button("Deselect All") { viewModel.deselectAll() }
+                        .pointerCursor()
+                    Button("Deselect All") { viewModel.deselectAll() }.pointerCursor()
                         .disabled(viewModel.selectedCount == 0)
+                        .pointerCursor()
                     Spacer()
                     Text("\(viewModel.selectedCount) selected • \(ByteFormatter.format(viewModel.selectedBytes))")
                         .foregroundColor(.msSecondaryLabel)
                         .monospacedDigit()
                 }
                 .buttonStyle(.borderless)
+                .pointerCursor()
                 .font(.system(size: 11, weight: .medium))
 
                 HStack(spacing: 10) {

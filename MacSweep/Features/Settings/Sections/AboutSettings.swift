@@ -66,6 +66,7 @@ public struct AboutSettings: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
+                        .pointerCursor()
                         .tint(.pink)
 
                         Link(destination: AppConstants.App.repositoryURL) {
@@ -74,6 +75,7 @@ public struct AboutSettings: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
+                        .pointerCursor()
                     }
                     .controlSize(.small)
 

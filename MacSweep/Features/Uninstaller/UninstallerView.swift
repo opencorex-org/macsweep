@@ -42,6 +42,7 @@ public struct UninstallerView: View {
                     chooseApplication()
                 }
                 .buttonStyle(.bordered)
+                .pointerCursor()
                 .disabled(viewModel.isLoading || viewModel.isUninstalling)
 
                 SecondaryButton(title: "Scan Apps", iconName: "arrow.clockwise") {
@@ -180,12 +181,14 @@ public struct UninstallerView: View {
                 permissionManager.requestFullDiskAccess()
             }
             .buttonStyle(.bordered)
+            .pointerCursor()
             .controlSize(.small)
 
             Button("Check Again") {
                 permissionManager.refreshPermissions()
             }
             .buttonStyle(.bordered)
+            .pointerCursor()
             .controlSize(.small)
         }
         .padding(.horizontal, 16)
@@ -328,6 +331,7 @@ private struct ApplicationUninstallResultView: View {
 
             Button("Done", action: onDone)
                 .buttonStyle(.borderedProminent)
+                .pointerCursor()
                 .controlSize(.large)
         }
         .padding(40)

@@ -78,6 +78,7 @@ public struct GeneralSettings: View {
                             environment.updateService.checkForUpdates()
                         }
                         .buttonStyle(.bordered)
+                        .pointerCursor()
                         .disabled(!environment.updateService.isConfigured)
                     }
                 }

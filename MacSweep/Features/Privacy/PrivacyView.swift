@@ -37,6 +37,7 @@ public struct PrivacyView: View {
                     }
                 }
                 .disabled(!viewModel.items.isEmpty && viewModel.selectedCount == 0)
+                .pointerCursor()
             }
             .padding(16)
             .background(Color.msSecondaryBackground)

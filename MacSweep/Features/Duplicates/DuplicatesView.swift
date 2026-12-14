@@ -28,6 +28,7 @@ public struct DuplicatesView: View {
                         Task { await viewModel.scanForDuplicates(exclusions: environment.exclusionService) }
                     }
                     .disabled(viewModel.isScanning)
+                    .pointerCursor()
 
                     Menu("Auto Select") {
                         Button("Keep Newest (Select Older)") {
@@ -43,6 +44,7 @@ public struct DuplicatesView: View {
                         .disabled(viewModel.selectedFilesCount == 0)
                     }
                     .menuStyle(.borderlessButton)
+                    .pointerCursor()
 
                     PrimaryButton(
                         title: "Remove (\(ByteFormatter.format(viewModel.selectedBytesCount)))",
@@ -52,6 +54,7 @@ public struct DuplicatesView: View {
                         showConfirmDialog = true
                     }
                     .disabled(viewModel.selectedFilesCount == 0)
+                    .pointerCursor()
                 } else {
                     PrimaryButton(
                         title: viewModel.hasScanned ? "Scan Again" : "Scan Duplicates",

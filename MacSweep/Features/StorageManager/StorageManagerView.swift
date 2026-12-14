@@ -74,6 +74,7 @@ public struct StorageManagerView: View {
                         .font(.system(size: 12, weight: .semibold))
                 }
                 .buttonStyle(.borderless)
+                .pointerCursor()
                 .help("Refresh volumes")
             }
             .padding(12)
@@ -87,6 +88,7 @@ public struct StorageManagerView: View {
                     isSelected: volume.id == viewModel.selectedVolumeID
                 )
                 .tag(volume.id)
+                .pointerCursor()
             }
             .listStyle(.sidebar)
             .onChange(of: viewModel.selectedVolumeID) { _, newID in

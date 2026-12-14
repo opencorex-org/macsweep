@@ -85,6 +85,7 @@ public struct SmartScanView: View {
                                 showConfirmDialog = true
                             }
                             .disabled(viewModel.selectedCount == 0)
+                            .pointerCursor()
                         }
 
                         // Quick Filter Controls
@@ -93,12 +94,14 @@ public struct SmartScanView: View {
                                 viewModel.selectSafeOnly()
                             }
                             .buttonStyle(.borderless)
+                            .pointerCursor()
                             .font(.system(size: 11, weight: .medium))
 
                             Button("Select All") {
                                 viewModel.selectAll()
                             }
                             .buttonStyle(.borderless)
+                            .pointerCursor()
                             .font(.system(size: 11, weight: .medium))
                             .disabled(viewModel.selectedCount == viewModel.items.count)
 
@@ -106,6 +109,7 @@ public struct SmartScanView: View {
                                 viewModel.deselectAll()
                             }
                             .buttonStyle(.borderless)
+                            .pointerCursor()
                             .font(.system(size: 11, weight: .medium))
                             .disabled(viewModel.selectedCount == 0)
 
