@@ -19,12 +19,14 @@ public struct MenuBarView: View {
                 Task { await environment.automationService.runNow(); refresh() }
             }
             .disabled(environment.automationService.isRunning)
+            .pointerCursor()
             Button("Open MacSweep") {
                 NSApplication.shared.activate(ignoringOtherApps: true)
                 NSApplication.shared.windows.first?.makeKeyAndOrderFront(nil)
             }
+            .pointerCursor()
             Divider()
-            Button("Quit MacSweep") { NSApplication.shared.terminate(nil) }
+            Button("Quit MacSweep") { NSApplication.shared.terminate(nil) }.pointerCursor()
         }
         .padding(8)
         .frame(width: 230)

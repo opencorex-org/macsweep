@@ -33,6 +33,7 @@ public struct SelectionCheckbox: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .accessibilityLabel(Text(label))
         .accessibilityValue(Text(accessibilityValue))
     }

@@ -25,6 +25,7 @@ public struct IconButton: View {
                 .clipShape(Circle())
         }
         .buttonStyle(.plain)
+        .pointerCursor()
         .help(tooltip ?? "")
         .hoverEffect(scale: 1.1)
     }

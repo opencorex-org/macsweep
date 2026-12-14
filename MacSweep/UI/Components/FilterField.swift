@@ -29,6 +29,7 @@ public struct FilterField: View {
                         .foregroundColor(.msSecondaryLabel)
                 }
                 .buttonStyle(.plain)
+                .pointerCursor()
                 .accessibilityLabel("Clear search")
             }
         }

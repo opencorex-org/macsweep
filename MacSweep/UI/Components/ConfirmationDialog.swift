@@ -61,6 +61,7 @@ public struct ConfirmationDialog: View {
                         .cornerRadius(8)
                 }
                 .buttonStyle(.plain)
+                .pointerCursor()
             }
         }
         .padding(20)
