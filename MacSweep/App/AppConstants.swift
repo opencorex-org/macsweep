@@ -17,7 +17,7 @@ public enum AppConstants {
         /// Minimum file age in days before considering for cleanup
         public static let minimumFileAgeDays: Int = 0
         /// Default large file threshold in bytes (1 GB)
-        public static let largeFileThreshold: Int64 = 1_073_741_824
+        public nonisolated static let largeFileThreshold: Int64 = 1_073_741_824
         /// Minimum file size for duplicate detection (1 MB)
         public static let duplicateMinimumSize: Int64 = 1_048_576
         /// Partial hash chunk size in bytes (16 KB)

@@ -25,6 +25,7 @@ public enum NavigationItem: String, CaseIterable, Identifiable, Hashable, Sendab
     case privacy
     case appMover
     case storageManager
+    case xcodeSimulators
     case settings
 
     public var id: String { rawValue }
@@ -46,6 +47,7 @@ public enum NavigationItem: String, CaseIterable, Identifiable, Hashable, Sendab
         case .privacy: return "Privacy Cleaner"
         case .appMover: return "App Mover"
         case .storageManager: return "Storage Manager"
+        case .xcodeSimulators: return "Xcode Simulators"
         case .settings: return "Settings"
         }
     }
@@ -67,6 +69,7 @@ public enum NavigationItem: String, CaseIterable, Identifiable, Hashable, Sendab
         case .privacy: return "hand.raised.fill"
         case .appMover: return "externaldrive.badge.plus"
         case .storageManager: return "externaldrive.fill"
+        case .xcodeSimulators: return "iphone.gen3"
         case .settings: return "gearshape.fill"
         }
     }
@@ -75,7 +78,7 @@ public enum NavigationItem: String, CaseIterable, Identifiable, Hashable, Sendab
         switch self {
         case .dashboard, .optimise, .activityLog, .insights: return .overview
         case .fullScan, .smartScan, .developerCleaner, .privacy: return .cleanup
-        case .storageAnalyzer, .duplicates, .largeFiles, .startupItems, .uninstaller, .appMover, .storageManager: return .tools
+        case .storageAnalyzer, .duplicates, .largeFiles, .startupItems, .uninstaller, .appMover, .storageManager, .xcodeSimulators: return .tools
         case .settings: return .preferences
         }
     }

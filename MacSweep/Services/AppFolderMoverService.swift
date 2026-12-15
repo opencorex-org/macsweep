@@ -216,7 +216,7 @@ public final class AppFolderMoverService: Sendable {
                 scannedCount: scannedCount,
                 totalCount: totalCount
             )
-            await progressHandler(appFolder, progress)
+            progressHandler(appFolder, progress)
         }
 
         // --- Scan Developer & Tool Data Folders ---
@@ -252,7 +252,7 @@ public final class AppFolderMoverService: Sendable {
                 scannedCount: scannedCount,
                 totalCount: totalCount
             )
-            await progressHandler(folder, progress)
+            progressHandler(folder, progress)
         }
 
         results.sort { $0.size > $1.size }
@@ -400,7 +400,7 @@ public final class AppFolderMoverService: Sendable {
         let totalBytes = tasks.reduce(0) { $0 + $1.size }
         var bytesTransferredSoFar: Int64 = 0
 
-        await progressHandler(FolderMoveProgress(
+        progressHandler(FolderMoveProgress(
             phase: .calculating,
             bytesTransferred: 0,
             totalBytes: totalBytes,
@@ -425,7 +425,7 @@ public final class AppFolderMoverService: Sendable {
             }
 
             // Phase: Copying
-            await progressHandler(FolderMoveProgress(
+            progressHandler(FolderMoveProgress(
                 phase: .copying,
                 bytesTransferred: bytesTransferredSoFar,
                 totalBytes: totalBytes,
@@ -455,7 +455,7 @@ public final class AppFolderMoverService: Sendable {
                 try? await Task.sleep(nanoseconds: 300_000_000)
                 let copiedCurrent = await FileEnumerator.directorySize(task.destination)
                 let currentProgress = bytesTransferredSoFar + min(copiedCurrent, task.size)
-                await progressHandler(FolderMoveProgress(
+                progressHandler(FolderMoveProgress(
                     phase: .copying,
                     bytesTransferred: min(currentProgress, totalBytes),
                     totalBytes: totalBytes,
@@ -470,7 +470,7 @@ public final class AppFolderMoverService: Sendable {
             }
 
             // Phase: Verifying
-            await progressHandler(FolderMoveProgress(
+            progressHandler(FolderMoveProgress(
                 phase: .verifying,
                 bytesTransferred: bytesTransferredSoFar + task.size,
                 totalBytes: totalBytes,
@@ -484,7 +484,7 @@ public final class AppFolderMoverService: Sendable {
             }
 
             // Phase: Symlinking
-            await progressHandler(FolderMoveProgress(
+            progressHandler(FolderMoveProgress(
                 phase: .symlinking,
                 bytesTransferred: bytesTransferredSoFar + task.size,
                 totalBytes: totalBytes,
@@ -504,7 +504,7 @@ public final class AppFolderMoverService: Sendable {
             bytesTransferredSoFar += task.size
         }
 
-        await progressHandler(FolderMoveProgress(
+        progressHandler(FolderMoveProgress(
             phase: .done,
             bytesTransferred: totalBytes,
             totalBytes: totalBytes,
@@ -604,7 +604,7 @@ public final class AppFolderMoverService: Sendable {
         var bytesTransferredSoFar: Int64 = 0
 
         for (index, task) in tasks.enumerated() {
-            await progressHandler(FolderMoveProgress(
+            progressHandler(FolderMoveProgress(
                 phase: .copying,
                 bytesTransferred: bytesTransferredSoFar,
                 totalBytes: totalBytes,
@@ -639,7 +639,7 @@ public final class AppFolderMoverService: Sendable {
                 try? await Task.sleep(nanoseconds: 300_000_000)
                 let copiedCurrent = await FileEnumerator.directorySize(tempDest)
                 let currentProgress = bytesTransferredSoFar + min(copiedCurrent, task.size)
-                await progressHandler(FolderMoveProgress(
+                progressHandler(FolderMoveProgress(
                     phase: .copying,
                     bytesTransferred: min(currentProgress, totalBytes),
                     totalBytes: totalBytes,
@@ -653,7 +653,7 @@ public final class AppFolderMoverService: Sendable {
                 return failed(folder: folder, destination: task.localSymlinkURL, msg: "Copy back failed for '\(task.name)': \(err.localizedDescription)", started: startedAt)
             }
 
-            await progressHandler(FolderMoveProgress(
+            progressHandler(FolderMoveProgress(
                 phase: .symlinking,
                 bytesTransferred: bytesTransferredSoFar + task.size,
                 totalBytes: totalBytes,
@@ -674,7 +674,7 @@ public final class AppFolderMoverService: Sendable {
             bytesTransferredSoFar += task.size
         }
 
-        await progressHandler(FolderMoveProgress(
+        progressHandler(FolderMoveProgress(
             phase: .done,
             bytesTransferred: totalBytes,
             totalBytes: totalBytes,
@@ -700,7 +700,7 @@ public final class AppFolderMoverService: Sendable {
 
     /// Safely copies an item (file or directory tree) from source to destination,
     /// skipping non-transferrable files like UNIX domain sockets (.sock) and FIFOs.
-    public static func safeCopyItem(at srcURL: URL, to dstURL: URL, fileManager: FileManager) throws {
+    nonisolated public static func safeCopyItem(at srcURL: URL, to dstURL: URL, fileManager: FileManager) throws {
         var isDir: ObjCBool = false
         guard fileManager.fileExists(atPath: srcURL.path, isDirectory: &isDir) else {
             throw MacSweepError.fileNotFound(path: srcURL.path)

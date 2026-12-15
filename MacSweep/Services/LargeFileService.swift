@@ -23,7 +23,7 @@ public struct LargeFileScanResult: Sendable {
 
 /// Scans user directories for files exceeding a configurable size threshold.
 public final class LargeFileService: Sendable {
-    public init() {}
+    nonisolated public init() {}
 
     /// Discovers large files in the given directories.
     public func findLargeFiles(
