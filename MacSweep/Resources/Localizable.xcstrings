@@ -3764,6 +3764,16 @@
         }
       }
     },
+    "%lld device%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld device%2$@"
+          }
+        }
+      }
+    },
     "%lld files inspected • %lld large files found" : {
       "localizations" : {
         "bg" : {
@@ -8500,6 +8510,9 @@
       }
     },
     "%lldd" : {
+
+    },
+    "•" : {
 
     },
     "• %@: %@" : {
@@ -20999,6 +21012,9 @@
         }
       }
     },
+    "Boot" : {
+
+    },
     "Browser cache" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -21983,6 +21999,9 @@
           }
         }
       }
+    },
+    "Build %@" : {
+
     },
     "Cache" : {
       "extractionState" : "stale",
@@ -31828,6 +31847,9 @@
     "Copy Path" : {
 
     },
+    "Copy UDID" : {
+
+    },
     "Could Not Move" : {
       "localizations" : {
         "bg" : {
@@ -33993,6 +34015,12 @@
           }
         }
       }
+    },
+    "Delete Simulator…" : {
+
+    },
+    "Delete Unavailable" : {
+
     },
     "DerivedData, archives, and simulator caches" : {
       "extractionState" : "stale",
@@ -37531,6 +37559,9 @@
           }
         }
       }
+    },
+    "Erase Content & Settings…" : {
+
     },
     "European Union" : {
       "extractionState" : "stale",
@@ -55551,6 +55582,9 @@
           }
         }
       }
+    },
+    "Manage iOS, watchOS, tvOS, and visionOS simulator devices and runtimes" : {
+
     },
     "Managed by macOS; open Time Machine settings to review" : {
       "extractionState" : "stale",
@@ -76122,6 +76156,9 @@
     "Running…" : {
 
     },
+    "Runtime details unavailable" : {
+
+    },
     "Safe" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -85373,6 +85410,9 @@
         }
       }
     },
+    "Show Data in Finder" : {
+
+    },
     "Show important MacSweep alerts and completion banners" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -85765,6 +85805,15 @@
           }
         }
       }
+    },
+    "Show unavailable" : {
+
+    },
+    "Shut Down" : {
+
+    },
+    "Shut Down All" : {
+
     },
     "Sinhala" : {
       "extractionState" : "stale",
@@ -96983,6 +97032,9 @@
         }
       }
     },
+    "Unavailable" : {
+
+    },
     "Uninstall Complete" : {
       "localizations" : {
         "bg" : {
@@ -101508,6 +101560,9 @@
           }
         }
       }
+    },
+    "Xcode Simulators" : {
+
     },
     "Xcode, Node, Gradle & Docker caches" : {
       "extractionState" : "stale",

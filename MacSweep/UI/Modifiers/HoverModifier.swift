@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 public struct HoverModifier: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled
@@ -20,5 +21,16 @@ public struct HoverModifier: ViewModifier {
 public extension View {
     func hoverEffect(scale: CGFloat = 1.02, hoverColor: Color? = nil) -> some View {
         modifier(HoverModifier(scale: scale, hoverColor: hoverColor))
+    }
+
+    /// Shows the pointing-hand cursor while hovering an interactive element.
+    func pointerCursor() -> some View {
+        onHover { inside in
+            if inside {
+                NSCursor.pointingHand.push()
+            } else {
+                NSCursor.pop()
+            }
+        }
     }
 }

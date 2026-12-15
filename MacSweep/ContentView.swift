@@ -43,6 +43,8 @@ public struct ContentView: View {
                     AppMoverView(environment: environment)
                 case .storageManager:
                     StorageManagerView(environment: environment)
+                case .xcodeSimulators:
+                    SimulatorManagerView()
                 case .settings:
                     SettingsView()
                 }
