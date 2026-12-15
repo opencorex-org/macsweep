@@ -37,7 +37,7 @@ public struct ApplicationUninstallResult: Sendable {
 public final class ApplicationService: Sendable {
     private let fileManager = FileManager.default
 
-    public init() {}
+    nonisolated public init() {}
 
     public func discoverApplications() async -> [ApplicationInfo] {
         var urls = discoverApplicationBundles()
@@ -167,11 +167,11 @@ public final class ApplicationService: Sendable {
         var appBundleMoved = false
         var failures: [ApplicationUninstallFailure] = []
 
-        await progressHandler(.init(applicationName: app.name, currentItemName: "Preparing uninstall…", completedItemsCount: 0, totalItemsCount: targets.count, startedAt: startedAt))
+        progressHandler(.init(applicationName: app.name, currentItemName: "Preparing uninstall…", completedItemsCount: 0, totalItemsCount: targets.count, startedAt: startedAt))
 
         for (index, target) in targets.enumerated() {
             if Task.isCancelled { break }
-            await progressHandler(.init(applicationName: app.name, currentItemName: target.name, completedItemsCount: index, totalItemsCount: targets.count, startedAt: startedAt))
+            progressHandler(.init(applicationName: app.name, currentItemName: target.name, completedItemsCount: index, totalItemsCount: targets.count, startedAt: startedAt))
             do {
                 guard fileManager.fileExists(atPath: target.url.path) else { throw MacSweepError.fileNotFound(path: target.url.path) }
                 _ = try await TrashService.recycleUsingWorkspace(target.url)
@@ -184,7 +184,7 @@ public final class ApplicationService: Sendable {
                 // could not be removed; this avoids a destructive partial uninstall.
                 if target.isBundle { break }
             }
-            await progressHandler(.init(applicationName: app.name, currentItemName: target.name, completedItemsCount: index + 1, totalItemsCount: targets.count, startedAt: startedAt))
+            progressHandler(.init(applicationName: app.name, currentItemName: target.name, completedItemsCount: index + 1, totalItemsCount: targets.count, startedAt: startedAt))
             await Task.yield()
         }
 
